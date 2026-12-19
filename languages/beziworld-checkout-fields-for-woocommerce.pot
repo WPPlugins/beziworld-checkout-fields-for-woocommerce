@@ -1,0 +1,1904 @@
+# Copyright (C) 2026 Beziworld
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Beziworld - Checkout Fields for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/beziworld-checkout-fields-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-13T22:13:13+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: beziworld-checkout-fields-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: beziworld-checkout-fields-for-woocommerce.php
+#: src/Privacy/Privacy.php:200
+#: templates/admin/footer.php:17
+#: templates/admin/tabs/about.php:19
+msgid "Beziworld - Checkout Fields for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: beziworld-checkout-fields-for-woocommerce.php
+msgid "https://beziworld.eu/projekty/checkout-fields"
+msgstr ""
+
+#. Description of the plugin
+#: beziworld-checkout-fields-for-woocommerce.php
+msgid "Edit, reorder, hide and add WooCommerce checkout fields in the classic and block checkout: 19 field types, custom sections, conditional logic, validation (NIP, PESEL, REGON, EU VAT), field fees and secure file uploads."
+msgstr ""
+
+#. Author of the plugin
+#: beziworld-checkout-fields-for-woocommerce.php
+msgid "Beziworld"
+msgstr ""
+
+#. Author URI of the plugin
+#: beziworld-checkout-fields-for-woocommerce.php
+msgid "https://beziworld.eu/"
+msgstr ""
+
+#: src/Account/Account.php:97
+#: templates/emails/fields.php:20
+#: templates/emails/plain/fields.php:18
+#: templates/order/fields.php:19
+#: assets/admin/app.js:334
+msgid "Additional information"
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Account/Account.php:128
+#: src/Checkout/Blocks.php:422
+#, php-format
+msgid "%s is a required field."
+msgstr ""
+
+#: src/Admin/AdminPage.php:100
+#: src/Admin/AdminPage.php:101
+#: templates/admin/header.php:34
+msgid "Checkout Fields"
+msgstr ""
+
+#: src/Admin/AdminPage.php:119
+#: src/Admin/AdminPage.php:146
+msgid "Fields"
+msgstr ""
+
+#: src/Admin/AdminPage.php:134
+#: src/Admin/AdminPage.php:162
+msgid "About the author"
+msgstr ""
+
+#: src/Admin/AdminPage.php:150
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/AdminPage.php:154
+msgid "Import and export"
+msgstr ""
+
+#: src/Admin/AdminPage.php:158
+#: templates/admin/tabs/diagnostics.php:25
+msgid "Diagnostics"
+msgstr ""
+
+#. translators: %s: shipping method name.
+#: src/Admin/AdminPage.php:210
+#, php-format
+msgid "Any \"%s\""
+msgstr ""
+
+#: src/Admin/AdminPage.php:218
+msgid "Locations not covered by your other zones"
+msgstr ""
+
+#: src/Admin/AdminPage.php:240
+msgid "Guest (not logged in)"
+msgstr ""
+
+#: src/Admin/AdminPage.php:309
+#: src/Admin/AdminPage.php:439
+msgid "You are not allowed to manage checkout fields."
+msgstr ""
+
+#: src/Admin/AdminPage.php:352
+msgid "Standard rate"
+msgstr ""
+
+#: src/Admin/AdminPage.php:453
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/AdminPage.php:472
+msgid "Configuration imported."
+msgstr ""
+
+#: src/Admin/AdminPage.php:502
+msgid "The default checkout fields are restored."
+msgstr ""
+
+#: src/Admin/AdminPage.php:514
+msgid "The previous configuration is restored."
+msgstr ""
+
+#: src/Admin/AdminPage.php:516
+#: src/Rest/Controller.php:213
+msgid "There is no earlier configuration to restore."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:36
+msgid "WooCommerce version"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:39
+msgid "Checkout page"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:39
+msgid "Checkout block"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:39
+msgid "Classic checkout (shortcode)"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:42
+msgid "Additional Checkout Fields API"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:42
+msgid "Available"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:42
+msgid "Not available; the checkout block shows only the core fields."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:45
+msgid "Live conditions in the checkout block"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:45
+msgid "Supported (JSON schema rules)"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:45
+msgid "Not supported by this WooCommerce version; conditions are applied when the order is placed."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:48
+msgid "Fields registered in the checkout block"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:48
+#: src/Fields/Values.php:106
+#: src/Order/OrderFields.php:195
+msgid "Yes"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:48
+#: src/Order/OrderFields.php:194
+msgid "No"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:51
+msgid "Order storage"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:51
+msgid "High-performance order storage (HPOS)"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:51
+msgid "WordPress posts storage"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:54
+msgid "Safe mode"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:54
+msgid "On: the checkout uses the WooCommerce core fields only."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:54
+msgid "Off"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:57
+msgid "Stored configuration"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:57
+msgid "Valid"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:60
+msgid "Private file storage"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:60
+msgid "Writable, files encrypted at rest under random names and protected with deny rules"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:60
+msgid "The uploads directory is not writable; file fields cannot accept files."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:63
+msgid "File type detection from content"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:63
+msgid "The PHP fileinfo extension is missing; ask the host to enable it."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:66
+msgid "Archive inspection"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:66
+msgid "The PHP zip extension is missing, so ZIP and office files cannot be inspected and are rejected."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:69
+msgid "Largest upload the server accepts"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:71
+msgid "Scheduled clean-up of temporary uploads"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:71
+msgid "Scheduled"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:71
+msgid "Not scheduled"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: src/Admin/Diagnostics.php:75
+msgid "Other checkout field plugin"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: src/Admin/Diagnostics.php:75
+#, php-format
+msgid "%s is active. Two field editors changing the same fields can conflict; keep only one."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:78
+msgid "Beziworld GUS REGON"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:78
+msgid "Active. Its NIP field is detected as a field of another plugin and is never removed; you can move it in the editor."
+msgstr ""
+
+#: src/Admin/Diagnostics.php:82
+msgid "Checkout block difference"
+msgstr ""
+
+#: src/Admin/Diagnostics.php:85
+msgid "Recent error"
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/Diagnostics.php:152
+#, php-format
+msgid "%s: conditions of WooCommerce core fields apply in the classic checkout only."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/Diagnostics.php:159
+#, php-format
+msgid "%s: headings and information texts are shown in the classic checkout only."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/Diagnostics.php:163
+#, php-format
+msgid "%s: radio buttons are shown as a select list in the checkout block."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/Diagnostics.php:167
+#, php-format
+msgid "%s: paragraph text is a single line input in the checkout block."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/Diagnostics.php:171
+#, php-format
+msgid "%s: in the checkout block, address fields appear in both the billing and the shipping address form."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/Diagnostics.php:177
+#, php-format
+msgid "%s: these conditions cannot be shown live in the checkout block; they are applied when the order is placed."
+msgstr ""
+
+#: src/Checkout/Blocks.php:301
+#: src/Fields/Builder.php:347
+#: assets/admin/app.js:768
+#: assets/front/blocks.js:188
+msgid "Read more"
+msgstr ""
+
+#: src/Checkout/Classic.php:331
+#: assets/front/checkout.js:244
+msgid "optional"
+msgstr ""
+
+#. translators: 1: list of file types, 2: maximum size.
+#: src/Checkout/Classic.php:380
+#, php-format
+msgid "Allowed: %1$s, up to %2$s."
+msgstr ""
+
+#: src/Config/Repository.php:62
+msgid "The stored configuration is damaged. WooCommerce core fields are used until the configuration is saved or imported again."
+msgstr ""
+
+#: src/Config/Repository.php:196
+msgid "The file is not valid JSON."
+msgstr ""
+
+#: src/Config/Repository.php:202
+msgid "The file does not contain a checkout fields configuration."
+msgstr ""
+
+#: src/Config/Schema.php:47
+msgid "Billing"
+msgstr ""
+
+#: src/Config/Schema.php:48
+msgid "Shipping"
+msgstr ""
+
+#: src/Config/Schema.php:49
+msgid "Order (additional information)"
+msgstr ""
+
+#: src/Config/Schema.php:60
+msgid "Before customer details"
+msgstr ""
+
+#: src/Config/Schema.php:61
+msgid "Before billing fields"
+msgstr ""
+
+#: src/Config/Schema.php:62
+msgid "After billing fields"
+msgstr ""
+
+#: src/Config/Schema.php:63
+msgid "Before shipping fields"
+msgstr ""
+
+#: src/Config/Schema.php:64
+msgid "After shipping fields"
+msgstr ""
+
+#: src/Config/Schema.php:65
+msgid "Before order notes"
+msgstr ""
+
+#: src/Config/Schema.php:66
+msgid "After order notes"
+msgstr ""
+
+#: src/Config/Schema.php:67
+msgid "After customer details"
+msgstr ""
+
+#: src/Config/Schema.php:68
+msgid "Before the order review"
+msgstr ""
+
+#: src/Config/Schema.php:69
+msgid "Before payment methods"
+msgstr ""
+
+#: src/Config/Schema.php:70
+msgid "Before the place order button"
+msgstr ""
+
+#: src/Config/Schema.php:71
+msgid "After the place order button"
+msgstr ""
+
+#: src/Config/Schema.php:100
+msgid "None"
+msgstr ""
+
+#: src/Config/Schema.php:101
+msgid "E-mail address"
+msgstr ""
+
+#: src/Config/Schema.php:102
+msgid "Phone number"
+msgstr ""
+
+#: src/Config/Schema.php:103
+msgid "Postcode of the selected country"
+msgstr ""
+
+#: src/Config/Schema.php:104
+msgid "Polish NIP (tax number, checksum)"
+msgstr ""
+
+#: src/Config/Schema.php:105
+msgid "Polish PESEL (checksum and date)"
+msgstr ""
+
+#: src/Config/Schema.php:106
+msgid "Polish REGON (9 or 14 digits, checksum)"
+msgstr ""
+
+#: src/Config/Schema.php:107
+msgid "EU VAT number format"
+msgstr ""
+
+#: src/Config/Schema.php:108
+msgid "Digits only"
+msgstr ""
+
+#: src/Config/Schema.php:109
+msgid "Letters only"
+msgstr ""
+
+#: src/Config/Schema.php:110
+msgid "Custom regular expression"
+msgstr ""
+
+#: src/Config/Schema.php:129
+msgid "Another field"
+msgstr ""
+
+#: src/Config/Schema.php:130
+msgid "Product in the cart"
+msgstr ""
+
+#: src/Config/Schema.php:131
+msgid "Product category in the cart"
+msgstr ""
+
+#: src/Config/Schema.php:132
+msgid "Cart total"
+msgstr ""
+
+#: src/Config/Schema.php:133
+msgid "Shipping method"
+msgstr ""
+
+#: src/Config/Schema.php:134
+msgid "Payment method"
+msgstr ""
+
+#: src/Config/Schema.php:135
+msgid "Country"
+msgstr ""
+
+#: src/Config/Schema.php:136
+msgid "User role"
+msgstr ""
+
+#: src/Config/Schema.php:155
+msgid "is"
+msgstr ""
+
+#: src/Config/Schema.php:156
+msgid "is not"
+msgstr ""
+
+#: src/Config/Schema.php:157
+msgid "is one of"
+msgstr ""
+
+#: src/Config/Schema.php:158
+msgid "is none of"
+msgstr ""
+
+#: src/Config/Schema.php:159
+msgid "is empty"
+msgstr ""
+
+#: src/Config/Schema.php:160
+msgid "is not empty"
+msgstr ""
+
+#: src/Config/Schema.php:161
+msgid "contains"
+msgstr ""
+
+#: src/Config/Schema.php:162
+msgid "is checked"
+msgstr ""
+
+#: src/Config/Schema.php:163
+msgid "is not checked"
+msgstr ""
+
+#: src/Config/Schema.php:164
+msgid "is at least"
+msgstr ""
+
+#: src/Config/Schema.php:165
+msgid "is at most"
+msgstr ""
+
+#: src/Config/Schema.php:297
+msgid "The configuration is not an object."
+msgstr ""
+
+#: src/Config/Schema.php:314
+msgid "Only 30 custom sections are allowed; the rest was ignored."
+msgstr ""
+
+#: src/Config/Schema.php:333
+#: assets/admin/app.js:390
+msgid "Additional section"
+msgstr ""
+
+#. translators: %d: maximum number of fields.
+#: src/Config/Schema.php:339
+#, php-format
+msgid "A section can hold at most %d fields; the rest was ignored."
+msgstr ""
+
+#. translators: %s: field name.
+#: src/Config/Schema.php:349
+#, php-format
+msgid "The field name %s is used twice; the second field was ignored."
+msgstr ""
+
+#. translators: 1: field name, 2: referenced field name.
+#: src/Config/Schema.php:380
+#, php-format
+msgid "A condition of %1$s refers to the unknown field %2$s and was removed."
+msgstr ""
+
+#: src/Config/Schema.php:405
+msgid "A field without a valid name was ignored. Names may contain lower case letters, digits and underscores."
+msgstr ""
+
+#. translators: 1: field type, 2: field name.
+#: src/Config/Schema.php:412
+#, php-format
+msgid "Unknown field type %1$s of %2$s; it was changed to text."
+msgstr ""
+
+#. translators: %s: field name.
+#: src/Config/Schema.php:420
+#, php-format
+msgid "The name %s is reserved by WooCommerce; the field was ignored."
+msgstr ""
+
+#. translators: %s: field name.
+#: src/Config/Schema.php:451
+#, php-format
+msgid "The choice field %s has no options yet."
+msgstr ""
+
+#. translators: %s: field name.
+#: src/Config/Schema.php:653
+#, php-format
+msgid "The regular expression of %s is not valid and was removed."
+msgstr ""
+
+#: src/Fields/Builder.php:242
+msgid "Choose an option"
+msgstr ""
+
+#: src/Fields/Detector.php:114
+msgid "Order notes"
+msgstr ""
+
+#: src/Fields/Detector.php:115
+msgid "Notes about your order, for example special notes for delivery."
+msgstr ""
+
+#: src/Fields/Types.php:49
+#: assets/admin/app.js:744
+msgid "Text"
+msgstr ""
+
+#: src/Fields/Types.php:50
+msgid "Paragraph text (textarea)"
+msgstr ""
+
+#: src/Fields/Types.php:51
+msgid "Number"
+msgstr ""
+
+#: src/Fields/Types.php:52
+msgid "E-mail"
+msgstr ""
+
+#: src/Fields/Types.php:53
+msgid "Phone"
+msgstr ""
+
+#: src/Fields/Types.php:54
+msgid "URL"
+msgstr ""
+
+#: src/Fields/Types.php:55
+msgid "Select"
+msgstr ""
+
+#: src/Fields/Types.php:56
+msgid "Multi-select"
+msgstr ""
+
+#: src/Fields/Types.php:57
+msgid "Radio buttons"
+msgstr ""
+
+#: src/Fields/Types.php:58
+msgid "Checkbox"
+msgstr ""
+
+#: src/Fields/Types.php:59
+msgid "Multi-checkbox"
+msgstr ""
+
+#: src/Fields/Types.php:60
+msgid "Date"
+msgstr ""
+
+#: src/Fields/Types.php:61
+msgid "Time"
+msgstr ""
+
+#: src/Fields/Types.php:62
+msgid "Colour"
+msgstr ""
+
+#: src/Fields/Types.php:63
+msgid "File upload"
+msgstr ""
+
+#: src/Fields/Types.php:64
+msgid "Consent checkbox with link"
+msgstr ""
+
+#: src/Fields/Types.php:65
+msgid "Hidden value"
+msgstr ""
+
+#: src/Fields/Types.php:66
+msgid "Heading"
+msgstr ""
+
+#: src/Fields/Types.php:67
+msgid "Information text"
+msgstr ""
+
+#: src/Files/Uploads.php:176
+msgid "Your session has expired. Reload the page and try again."
+msgstr ""
+
+#: src/Files/Uploads.php:199
+msgid "This field does not accept files."
+msgstr ""
+
+#: src/Files/Uploads.php:203
+msgid "Add a product to the cart before uploading files."
+msgstr ""
+
+#: src/Files/Uploads.php:206
+msgid "Too many files were uploaded. Try again later."
+msgstr ""
+
+#: src/Files/Uploads.php:212
+msgid "The file is larger than the server allows."
+msgstr ""
+
+#: src/Files/Uploads.php:212
+msgid "No file was received."
+msgstr ""
+
+#: src/Files/Uploads.php:220
+#: src/Files/Uploads.php:226
+msgid "The file could not be stored. Please contact the store."
+msgstr ""
+
+#. translators: %s: maximum size.
+#: src/Files/Uploads.php:266
+#, php-format
+msgid "The file is empty or larger than %s."
+msgstr ""
+
+#. translators: %s: list of extensions.
+#: src/Files/Uploads.php:274
+#, php-format
+msgid "This file type is not accepted. Allowed types: %s."
+msgstr ""
+
+#: src/Files/Uploads.php:278
+#: src/Files/Uploads.php:281
+#: src/Files/Uploads.php:285
+#: src/Files/Uploads.php:288
+#: src/Files/Uploads.php:335
+msgid "The file content does not match its type."
+msgstr ""
+
+#: src/Files/Uploads.php:331
+msgid "Archives cannot be checked on this server, so they are not accepted. Ask the host to enable the PHP zip extension."
+msgstr ""
+
+#: src/Files/Uploads.php:389
+msgid "The file contains programs, scripts, macros or other archives, which are not accepted."
+msgstr ""
+
+#: src/Files/Uploads.php:593
+msgid "The uploaded file has expired. Please upload it again."
+msgstr ""
+
+#: src/Files/Uploads.php:705
+msgid "The file is not available or the link has expired."
+msgstr ""
+
+#: src/Order/OrderFields.php:212
+#: src/Order/OrderFields.php:512
+#: src/Privacy/Privacy.php:55
+#: src/Privacy/Privacy.php:71
+msgid "Checkout fields"
+msgstr ""
+
+#: src/Plugin.php:326
+msgid "Beziworld - Checkout Fields for WooCommerce needs WooCommerce to be installed and active."
+msgstr ""
+
+#: src/Privacy/Privacy.php:123
+msgid "Checkout fields of orders"
+msgstr ""
+
+#: src/Privacy/Privacy.php:144
+msgid "Checkout fields of the customer"
+msgstr ""
+
+#: src/Privacy/Privacy.php:201
+msgid "The checkout of this store asks for additional information configured by the store owner. The answers are stored with the order and, for registered customers who agree to it, in the customer account, and are used to fulfil the order. Files sent through the checkout are stored in a private directory on this server and are available only to the store staff and, through expiring links, to the customer. The plugin sends no data to third parties. The data can be exported and erased with the WordPress personal data tools."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:73
+#, php-format
+msgid "%s: please choose one of the available options."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:86
+#, php-format
+msgid "%s has an invalid value."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:92
+#, php-format
+msgid "%s must be a number."
+msgstr ""
+
+#. translators: 1: field label, 2: minimum.
+#: src/Validation/Validator.php:96
+#, php-format
+msgid "%1$s must be at least %2$s."
+msgstr ""
+
+#. translators: 1: field label, 2: maximum.
+#: src/Validation/Validator.php:100
+#, php-format
+msgid "%1$s must be at most %2$s."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:106
+#: src/Validation/Validator.php:217
+#: assets/front/checkout.js:410
+#, php-format,js-format
+msgid "%s is not a valid e-mail address."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:112
+#, php-format
+msgid "%s is not a valid web address."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:119
+#, php-format
+msgid "%s is not a valid date."
+msgstr ""
+
+#. translators: 1: field label, 2: date.
+#: src/Validation/Validator.php:123
+#, php-format
+msgid "%1$s cannot be earlier than %2$s."
+msgstr ""
+
+#. translators: 1: field label, 2: date.
+#: src/Validation/Validator.php:127
+#, php-format
+msgid "%1$s cannot be later than %2$s."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:133
+#, php-format
+msgid "%s is not a valid time (HH:MM)."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:139
+#, php-format
+msgid "%s is not a valid colour."
+msgstr ""
+
+#. translators: 1: field label, 2: number of characters.
+#: src/Validation/Validator.php:147
+#: assets/front/checkout.js:379
+#, php-format,js-format
+msgid "%1$s must have at least %2$d characters."
+msgstr ""
+
+#. translators: 1: field label, 2: number of characters.
+#: src/Validation/Validator.php:151
+#: assets/front/checkout.js:382
+#, php-format,js-format
+msgid "%1$s can have at most %2$d characters."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:219
+#, php-format
+msgid "%s is not a valid phone number."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:221
+#, php-format
+msgid "%s is not a valid postcode for the selected country."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:223
+#: assets/front/checkout.js:390
+#, php-format,js-format
+msgid "%s is not a valid Polish tax number (NIP)."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:225
+#: assets/front/checkout.js:395
+#, php-format,js-format
+msgid "%s is not a valid PESEL number."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:227
+#: assets/front/checkout.js:400
+#, php-format,js-format
+msgid "%s is not a valid REGON number."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:229
+#: assets/front/checkout.js:405
+#, php-format,js-format
+msgid "%s is not a valid EU VAT number. Enter it with the country prefix, for example PL1234567890."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:231
+#: assets/front/checkout.js:415
+#, php-format,js-format
+msgid "%s may contain digits only."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:233
+#: assets/front/checkout.js:424
+#, php-format,js-format
+msgid "%s may contain letters only."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Validation/Validator.php:236
+#: assets/front/checkout.js:433
+#, php-format,js-format
+msgid "%s has an invalid format."
+msgstr ""
+
+#: templates/admin/footer.php:18
+msgid "Documentation"
+msgstr ""
+
+#: templates/admin/footer.php:19
+msgid "Support"
+msgstr ""
+
+#: templates/admin/footer.php:23
+msgid "The field editor needs JavaScript."
+msgstr ""
+
+#. translators: %s: theme name (Dark, Light or Auto).
+#: templates/admin/header.php:43
+#: templates/admin/header.php:48
+#, php-format
+msgid "Theme: %s"
+msgstr ""
+
+#. translators: %s: theme name (Dark, Light or Auto).
+#: templates/admin/header.php:44
+#: templates/admin/header.php:48
+msgid "Dark"
+msgstr ""
+
+#: templates/admin/header.php:45
+msgid "Light"
+msgstr ""
+
+#: templates/admin/header.php:46
+msgid "Auto"
+msgstr ""
+
+#: templates/admin/header.php:54
+msgid "Checkout Fields sections"
+msgstr ""
+
+#: templates/admin/order-fields.php:27
+msgid "No additional fields are configured."
+msgstr ""
+
+#: templates/admin/order-fields.php:42
+msgid "Delete the file"
+msgstr ""
+
+#: templates/admin/order-fields.php:44
+msgid "No file"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: templates/admin/tabs/about.php:24
+#, php-format
+msgid "%s is designed, built and maintained by Beziworld, a software studio from Poland."
+msgstr ""
+
+#: templates/admin/tabs/about.php:29
+msgid "Author"
+msgstr ""
+
+#: templates/admin/tabs/about.php:37
+msgid "Visit beziworld.eu"
+msgstr ""
+
+#: templates/admin/tabs/about.php:38
+msgid "Plugin page"
+msgstr ""
+
+#: templates/admin/tabs/about.php:42
+msgid "Support the development"
+msgstr ""
+
+#: templates/admin/tabs/about.php:43
+msgid "The plugin is free and stays free. If it saves you time, you can support its further development with a voluntary bank transfer. It is entirely optional and does not unlock any features."
+msgstr ""
+
+#: templates/admin/tabs/about.php:45
+msgid "Recipient"
+msgstr ""
+
+#: templates/admin/tabs/about.php:47
+msgid "Account number"
+msgstr ""
+
+#: templates/admin/tabs/about.php:48
+msgid "Copied"
+msgstr ""
+
+#: templates/admin/tabs/about.php:48
+msgid "Copy"
+msgstr ""
+
+#: templates/admin/tabs/about.php:49
+msgid "IBAN / SWIFT (transfers from abroad)"
+msgstr ""
+
+#: templates/admin/tabs/about.php:51
+msgid "Transfer title"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: templates/admin/tabs/about.php:55
+#, php-format
+msgid "Support for %s"
+msgstr ""
+
+#: templates/admin/tabs/about.php:59
+msgid "Thank you. Every contribution goes into maintenance, compatibility updates and new features."
+msgstr ""
+
+#: templates/admin/tabs/diagnostics.php:18
+msgid "OK"
+msgstr ""
+
+#: templates/admin/tabs/diagnostics.php:19
+msgid "Info"
+msgstr ""
+
+#: templates/admin/tabs/diagnostics.php:20
+msgid "Check"
+msgstr ""
+
+#: templates/admin/tabs/diagnostics.php:21
+msgid "Problem"
+msgstr ""
+
+#: templates/admin/tabs/diagnostics.php:26
+msgid "Store and checkout"
+msgstr ""
+
+#: templates/admin/tabs/diagnostics.php:27
+msgid "What the plugin found about this store, and the fields that behave differently in the checkout block."
+msgstr ""
+
+#: templates/admin/tabs/fields.php:19
+msgid "Safe mode is on: the checkout uses the WooCommerce core fields only. Your configuration is kept and can be edited; switch safe mode off on the Settings tab to apply it."
+msgstr ""
+
+#: templates/admin/tabs/fields.php:26
+msgid "Loading the field editor..."
+msgstr ""
+
+#: templates/admin/tabs/settings.php:27
+msgid "Checkout"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:28
+msgid "Classic and block checkout"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:29
+msgid "The classic checkout always uses the configuration. For the checkout block, the fields are registered with the WooCommerce Additional Checkout Fields API."
+msgstr ""
+
+#: templates/admin/tabs/settings.php:35
+msgid "Automatic: when the checkout page contains the checkout block"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:36
+msgid "Always register the fields in the checkout block"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:37
+msgid "Never (classic checkout only)"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:40
+msgid "Checkout block fields"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:41
+msgid "With the checkout block, WooCommerce also shows the address fields in My Account."
+msgstr ""
+
+#: templates/admin/tabs/settings.php:48
+msgid "Check values while the customer types (classic checkout)"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:49
+msgid "Safe mode: ignore the configuration and use the WooCommerce core fields"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:55
+msgid "Files"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:56
+msgid "Uploaded files"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:57
+msgid "Files are stored in a private directory and are available only through signed links that expire. The type of every file is checked from its content."
+msgstr ""
+
+#: templates/admin/tabs/settings.php:60
+msgid "Validity of download links in e-mails (days)"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:61
+msgid "Keep files of unfinished orders (hours)"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:65
+msgid "Add download links to the e-mails for the store"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:70
+msgid "Fees and orders"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:71
+msgid "Field fees and the order list"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:73
+msgid "Tax class of taxable field fees"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:76
+msgid "Show a \"Checkout fields\" column in the order list"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:81
+msgid "Data"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:82
+msgid "Uninstall"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:83
+msgid "Values stored with orders always stay with the orders. When this option is on, deleting the plugin also removes its configuration, settings and the private uploads directory."
+msgstr ""
+
+#: templates/admin/tabs/settings.php:85
+msgid "Remove the configuration and uploaded files when the plugin is deleted"
+msgstr ""
+
+#: templates/admin/tabs/settings.php:91
+msgid "Save settings"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:25
+msgid "Export"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:26
+msgid "Download the configuration"
+msgstr ""
+
+#. translators: 1: number of sections, 2: number of added fields, 3: fields with conditions, 4: fields with fees.
+#: templates/admin/tabs/tools.php:32
+#, php-format
+msgid "%1$d sections, %2$d added fields, %3$d with conditions, %4$d with fees. The JSON file can be imported on another store, with WP-CLI (wp bwcf import) or through the REST API."
+msgstr ""
+
+#: templates/admin/tabs/tools.php:41
+msgid "Export JSON"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:45
+#: templates/admin/tabs/tools.php:53
+msgid "Import"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:46
+msgid "Load a configuration"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:47
+msgid "The file is checked before it is saved; invalid parts are dropped and listed. The current configuration is kept as a backup you can restore."
+msgstr ""
+
+#: templates/admin/tabs/tools.php:51
+msgid "Configuration file"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:58
+msgid "Restore"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:59
+msgid "Undo and defaults"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:60
+msgid "Every save keeps the previous configuration. Restoring the defaults removes all changes and added fields; stored order values stay."
+msgstr ""
+
+#: templates/admin/tabs/tools.php:65
+msgid "Restore the previous configuration"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:67
+msgid "Restore the WooCommerce default fields and remove all changes?"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:70
+msgid "Restore defaults"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:76
+msgid "Developers"
+msgstr ""
+
+#: templates/admin/tabs/tools.php:77
+msgid "WP-CLI and REST API"
+msgstr ""
+
+#: assets/admin/app.js:249
+#: assets/admin/app.js:1295
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/admin/app.js:329
+msgid "Option 1"
+msgstr ""
+
+#: assets/admin/app.js:330
+msgid "Option 2"
+msgstr ""
+
+#: assets/admin/app.js:338
+msgid "Information for the customer."
+msgstr ""
+
+#: assets/admin/app.js:341
+msgid "I accept the terms of the service"
+msgstr ""
+
+#: assets/admin/app.js:362
+msgid "Checkout sections"
+msgstr ""
+
+#: assets/admin/app.js:379
+msgid "Add section"
+msgstr ""
+
+#: assets/admin/app.js:403
+msgid "WooCommerce"
+msgstr ""
+
+#: assets/admin/app.js:406
+msgid "Another plugin"
+msgstr ""
+
+#: assets/admin/app.js:409
+msgid "Not present now"
+msgstr ""
+
+#: assets/admin/app.js:412
+#: assets/admin/app.js:764
+msgid "Required"
+msgstr ""
+
+#: assets/admin/app.js:415
+#: assets/admin/app.js:664
+msgid "Conditions"
+msgstr ""
+
+#: assets/admin/app.js:418
+#: assets/admin/app.js:666
+msgid "Fee"
+msgstr ""
+
+#: assets/admin/app.js:460
+msgid "Custom section"
+msgstr ""
+
+#: assets/admin/app.js:460
+#: assets/admin/app.js:1268
+msgid "Section"
+msgstr ""
+
+#: assets/admin/app.js:464
+msgid "Field type"
+msgstr ""
+
+#: assets/admin/app.js:468
+msgid "Add field"
+msgstr ""
+
+#: assets/admin/app.js:483
+msgid "A custom section is shown at the chosen position of the classic checkout and in the order (or contact) area of the checkout block."
+msgstr ""
+
+#: assets/admin/app.js:483
+msgid "Shipping fields are shown when the order needs a shipping address."
+msgstr ""
+
+#: assets/admin/app.js:483
+msgid "Fields of the additional information area, next to the order notes."
+msgstr ""
+
+#: assets/admin/app.js:485
+msgid "Drag the rows to change the order. Changes of WooCommerce fields also apply to the country rules, so custom labels and required flags are not undone when the customer changes the country."
+msgstr ""
+
+#: assets/admin/app.js:487
+msgid "Fields of the section"
+msgstr ""
+
+#: assets/admin/app.js:489
+msgid "No fields yet"
+msgstr ""
+
+#: assets/admin/app.js:489
+msgid "Choose a type and add the first field."
+msgstr ""
+
+#: assets/admin/app.js:530
+msgid "Shown"
+msgstr ""
+
+#: assets/admin/app.js:536
+#: assets/admin/app.js:842
+msgid "Move up"
+msgstr ""
+
+#: assets/admin/app.js:546
+msgid "Move down"
+msgstr ""
+
+#: assets/admin/app.js:556
+msgid "Edit"
+msgstr ""
+
+#: assets/admin/app.js:565
+msgid "Duplicate"
+msgstr ""
+
+#: assets/admin/app.js:578
+msgid "Delete"
+msgstr ""
+
+#: assets/admin/app.js:584
+msgid "Delete this field? Values already stored with orders stay with the orders."
+msgstr ""
+
+#: assets/admin/app.js:594
+msgid "Drag to reorder"
+msgstr ""
+
+#: assets/admin/app.js:602
+msgid "Section settings"
+msgstr ""
+
+#: assets/admin/app.js:602
+msgid "Section title"
+msgstr ""
+
+#: assets/admin/app.js:610
+msgid "Delete section"
+msgstr ""
+
+#: assets/admin/app.js:610
+msgid "Restore defaults of this section"
+msgstr ""
+
+#: assets/admin/app.js:623
+msgid "Delete this section and its fields?"
+msgstr ""
+
+#: assets/admin/app.js:623
+msgid "Restore the WooCommerce defaults of this section? Added fields of the section are removed."
+msgstr ""
+
+#: assets/admin/app.js:627
+msgid "Unsaved changes of other sections are lost. Continue?"
+msgstr ""
+
+#: assets/admin/app.js:636
+msgid "The section is restored."
+msgstr ""
+
+#: assets/admin/app.js:645
+msgid "Field settings"
+msgstr ""
+
+#: assets/admin/app.js:652
+msgid "Select a field"
+msgstr ""
+
+#: assets/admin/app.js:652
+msgid "Click a field to edit its label, validation, conditions, fee and where it is shown."
+msgstr ""
+
+#: assets/admin/app.js:655
+msgid "General"
+msgstr ""
+
+#: assets/admin/app.js:659
+msgid "Options"
+msgstr ""
+
+#: assets/admin/app.js:662
+msgid "Validation"
+msgstr ""
+
+#: assets/admin/app.js:667
+msgid "Display"
+msgstr ""
+
+#: assets/admin/app.js:730
+msgid "A WooCommerce field. Leave a text empty to keep the WooCommerce text, which follows the language and the country of the customer."
+msgstr ""
+
+#: assets/admin/app.js:730
+msgid "A field added by another plugin. It is never removed by this editor; you can change its order, label and requirement, or hide it."
+msgstr ""
+
+#: assets/admin/app.js:733
+msgid "Heading text"
+msgstr ""
+
+#: assets/admin/app.js:733
+#: assets/admin/app.js:825
+#: assets/admin/app.js:835
+msgid "Label"
+msgstr ""
+
+#: assets/admin/app.js:733
+msgid "Links are allowed, for example <a href=\"...\">terms</a>."
+msgstr ""
+
+#: assets/admin/app.js:741
+msgid "Field name (meta key)"
+msgstr ""
+
+#: assets/admin/app.js:741
+msgid "Stored as order meta with a leading underscore. Billing fields starting with billing_ are also saved in the customer address."
+msgstr ""
+
+#: assets/admin/app.js:744
+msgid "Basic HTML is allowed: links, bold, lists."
+msgstr ""
+
+#: assets/admin/app.js:748
+#: assets/admin/app.js:761
+msgid "Description"
+msgstr ""
+
+#: assets/admin/app.js:749
+#: assets/admin/app.js:763
+msgid "CSS class"
+msgstr ""
+
+#: assets/admin/app.js:754
+msgid "Placeholder"
+msgstr ""
+
+#: assets/admin/app.js:757
+msgid "The value stored with every order."
+msgstr ""
+
+#: assets/admin/app.js:757
+msgid "Enter 1 to tick the box by default."
+msgstr ""
+
+#: assets/admin/app.js:757
+msgid "Prefilled value."
+msgstr ""
+
+#: assets/admin/app.js:758
+#: assets/admin/app.js:825
+#: assets/admin/app.js:831
+#: assets/admin/app.js:1115
+msgid "Value"
+msgstr ""
+
+#: assets/admin/app.js:758
+msgid "Default value"
+msgstr ""
+
+#: assets/admin/app.js:761
+msgid "Short help text below the field."
+msgstr ""
+
+#: assets/admin/app.js:762
+msgid "Width"
+msgstr ""
+
+#: assets/admin/app.js:762
+msgid "Full width"
+msgstr ""
+
+#: assets/admin/app.js:762
+msgid "Half, left"
+msgstr ""
+
+#: assets/admin/app.js:762
+msgid "Half, right"
+msgstr ""
+
+#: assets/admin/app.js:767
+msgid "Link address"
+msgstr ""
+
+#: assets/admin/app.js:768
+msgid "Link text"
+msgstr ""
+
+#: assets/admin/app.js:771
+msgid "Maximum size (MB)"
+msgstr ""
+
+#: assets/admin/app.js:787
+msgid "Accepted file types"
+msgstr ""
+
+#: assets/admin/app.js:787
+msgid "The type is checked from the file content, not only from the name."
+msgstr ""
+
+#: assets/admin/app.js:790
+msgid "WooCommerce needs the e-mail address for order e-mails; the checkout block always shows it."
+msgstr ""
+
+#: assets/admin/app.js:790
+msgid "When the country is hidden, the store country is used, so taxes and shipping zones keep working."
+msgstr ""
+
+#: assets/admin/app.js:806
+msgid "Keep in this section"
+msgstr ""
+
+#: assets/admin/app.js:807
+msgid "Move to section"
+msgstr ""
+
+#. translators: %s: field label.
+#: assets/admin/app.js:824
+msgid "Price (%)"
+msgstr ""
+
+#: assets/admin/app.js:824
+msgid "Price"
+msgstr ""
+
+#: assets/admin/app.js:853
+msgid "Remove option"
+msgstr ""
+
+#: assets/admin/app.js:869
+msgid "Add option"
+msgstr ""
+
+#: assets/admin/app.js:874
+msgid "Option"
+msgstr ""
+
+#: assets/admin/app.js:881
+msgid "Paste options, one per line"
+msgstr ""
+
+#: assets/admin/app.js:881
+msgid "Format: value : Label, or just the label. Replaces the list above."
+msgstr ""
+
+#: assets/admin/app.js:883
+msgid "Replace options"
+msgstr ""
+
+#: assets/admin/app.js:906
+msgid "Format"
+msgstr ""
+
+#: assets/admin/app.js:910
+msgid "Checked in the browser and again on the server."
+msgstr ""
+
+#: assets/admin/app.js:912
+msgid "Regular expression"
+msgstr ""
+
+#: assets/admin/app.js:912
+msgid "Without delimiters. Example for a Polish postcode: ^[0-9]{2}-[0-9]{3}$"
+msgstr ""
+
+#: assets/admin/app.js:915
+msgid "Minimum length"
+msgstr ""
+
+#: assets/admin/app.js:919
+msgid "Maximum length"
+msgstr ""
+
+#: assets/admin/app.js:925
+msgid "A date (YYYY-MM-DD) or a number of days from today, for example 1 for tomorrow."
+msgstr ""
+
+#: assets/admin/app.js:926
+msgid "Minimum"
+msgstr ""
+
+#: assets/admin/app.js:927
+msgid "Maximum"
+msgstr ""
+
+#: assets/admin/app.js:929
+msgid "Custom error message"
+msgstr ""
+
+#: assets/admin/app.js:929
+msgid "Leave empty for the default message."
+msgstr ""
+
+#: assets/admin/app.js:970
+#: assets/admin/app.js:1051
+msgid "Remove"
+msgstr ""
+
+#: assets/admin/app.js:1021
+msgid "Search categories"
+msgstr ""
+
+#: assets/admin/app.js:1021
+msgid "Search products"
+msgstr ""
+
+#: assets/admin/app.js:1065
+msgid "Add a value..."
+msgstr ""
+
+#: assets/admin/app.js:1072
+msgid "Values"
+msgstr ""
+
+#: assets/admin/app.js:1102
+#: assets/admin/app.js:1225
+msgid "Amount"
+msgstr ""
+
+#: assets/admin/app.js:1115
+msgid "Value, or several separated by commas"
+msgstr ""
+
+#: assets/admin/app.js:1122
+msgid "Action"
+msgstr ""
+
+#: assets/admin/app.js:1122
+msgid "Show the field only when"
+msgstr ""
+
+#: assets/admin/app.js:1122
+msgid "Hide the field when"
+msgstr ""
+
+#: assets/admin/app.js:1122
+msgid "Make the field required when"
+msgstr ""
+
+#: assets/admin/app.js:1126
+msgid "Match"
+msgstr ""
+
+#: assets/admin/app.js:1126
+msgid "all rules match"
+msgstr ""
+
+#: assets/admin/app.js:1126
+msgid "any rule matches"
+msgstr ""
+
+#: assets/admin/app.js:1138
+msgid "No conditions: the field is always shown."
+msgstr ""
+
+#: assets/admin/app.js:1148
+msgid "Condition"
+msgstr ""
+
+#: assets/admin/app.js:1159
+msgid "Field"
+msgstr ""
+
+#: assets/admin/app.js:1162
+msgid "Billing country"
+msgstr ""
+
+#: assets/admin/app.js:1162
+msgid "Shipping country"
+msgstr ""
+
+#: assets/admin/app.js:1165
+msgid "Address"
+msgstr ""
+
+#: assets/admin/app.js:1177
+msgid "Operator"
+msgstr ""
+
+#: assets/admin/app.js:1182
+msgid "Remove rule"
+msgstr ""
+
+#: assets/admin/app.js:1197
+msgid "Add rule"
+msgstr ""
+
+#: assets/admin/app.js:1209
+msgid "In the checkout block the conditions work live through WooCommerce rules; comparisons of numbers in other fields are checked when the order is placed."
+msgstr ""
+
+#: assets/admin/app.js:1209
+msgid "This WooCommerce version cannot show conditions live in the checkout block; they are applied when the order is placed."
+msgstr ""
+
+#: assets/admin/app.js:1209
+msgid "Conditions of WooCommerce fields apply in the classic checkout."
+msgstr ""
+
+#: assets/admin/app.js:1215
+msgid "Add a fee when the field is filled or ticked"
+msgstr ""
+
+#: assets/admin/app.js:1220
+msgid "Fee name in the cart"
+msgstr ""
+
+#: assets/admin/app.js:1221
+msgid "Type"
+msgstr ""
+
+#: assets/admin/app.js:1221
+msgid "Fixed amount"
+msgstr ""
+
+#: assets/admin/app.js:1221
+msgid "Percentage of the cart subtotal"
+msgstr ""
+
+#: assets/admin/app.js:1228
+msgid "A negative amount gives a discount."
+msgstr ""
+
+#: assets/admin/app.js:1229
+msgid "Taxable"
+msgstr ""
+
+#: assets/admin/app.js:1231
+msgid "Each option can also have its own price on the Options tab; it uses the same type (fixed or percentage)."
+msgstr ""
+
+#: assets/admin/app.js:1238
+msgid "Order screen (editable)"
+msgstr ""
+
+#: assets/admin/app.js:1239
+msgid "Order e-mails"
+msgstr ""
+
+#: assets/admin/app.js:1240
+msgid "Thank you page and My Account orders"
+msgstr ""
+
+#: assets/admin/app.js:1241
+msgid "My Account forms"
+msgstr ""
+
+#: assets/admin/app.js:1242
+msgid "Remember for the customer and prefill next time"
+msgstr ""
+
+#: assets/admin/app.js:1251
+#: assets/admin/app.js:1282
+msgid "Place in the checkout block"
+msgstr ""
+
+#: assets/admin/app.js:1252
+msgid "Automatic (address form for billing and shipping fields, order area otherwise)"
+msgstr ""
+
+#: assets/admin/app.js:1253
+#: assets/admin/app.js:1282
+msgid "Contact information"
+msgstr ""
+
+#: assets/admin/app.js:1254
+msgid "Address forms"
+msgstr ""
+
+#: assets/admin/app.js:1255
+#: assets/admin/app.js:1282
+msgid "Order area (additional information)"
+msgstr ""
+
+#: assets/admin/app.js:1256
+msgid "WooCommerce shows a field of the address forms in both the billing and the shipping address."
+msgstr ""
+
+#: assets/admin/app.js:1258
+msgid "The checkout block has no native control of this type; the field is registered as a text field and turned into the right control in the browser."
+msgstr ""
+
+#: assets/admin/app.js:1261
+msgid "Hidden values are stored with orders from both checkouts."
+msgstr ""
+
+#: assets/admin/app.js:1261
+msgid "This type is shown in the classic checkout only; the checkout block has no place for it."
+msgstr ""
+
+#: assets/admin/app.js:1269
+msgid "Title"
+msgstr ""
+
+#: assets/admin/app.js:1276
+msgid "Used in e-mails and on the order screen; the checkout keeps the WooCommerce headings."
+msgstr ""
+
+#: assets/admin/app.js:1278
+msgid "Position in the classic checkout"
+msgstr ""
+
+#: assets/admin/app.js:1286
+msgid "Show the title above the fields"
+msgstr ""
+
+#: assets/admin/app.js:1295
+msgid "All changes saved"
+msgstr ""
+
+#: assets/admin/app.js:1298
+msgid "Open the checkout"
+msgstr ""
+
+#: assets/admin/app.js:1299
+msgid "Discard changes"
+msgstr ""
+
+#: assets/admin/app.js:1302
+msgid "Discard all unsaved changes?"
+msgstr ""
+
+#: assets/admin/app.js:1307
+msgid "Saving..."
+msgstr ""
+
+#: assets/admin/app.js:1307
+msgid "Save changes"
+msgstr ""
+
+#: assets/admin/app.js:1335
+msgid "The request failed. Check your connection and try again."
+msgstr ""
+
+#: assets/admin/app.js:1344
+msgid "Every field needs a name."
+msgstr ""
+
+#: assets/admin/app.js:1346
+msgid "Two fields have the same name:"
+msgstr ""
+
+#: assets/admin/app.js:1373
+msgid "Checkout fields saved."
+msgstr ""
+
+#. translators: %s: list of file types.
+#: assets/front/blocks.js:125
+#, js-format
+msgid "Allowed: %s"
+msgstr ""
+
+#: assets/front/blocks.js:135
+#: assets/front/checkout.js:504
+msgid "Uploading..."
+msgstr ""
+
+#. translators: %s: file name and size.
+#: assets/front/blocks.js:145
+#: assets/front/checkout.js:516
+#, js-format
+msgid "Uploaded: %s"
+msgstr ""
+
+#: assets/front/blocks.js:148
+#: assets/front/blocks.js:153
+#: assets/front/checkout.js:526
+#: assets/front/checkout.js:532
+msgid "The file could not be uploaded."
+msgstr ""

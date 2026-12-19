@@ -1,0 +1,415 @@
+/*
+ * Beziworld Checkout Fields: screen-specific layout on top of the
+ * Beziworld Admin UI kit (beziworld-admin-ui.css). Only kit tokens are used,
+ * so the dark, light and auto themes work without extra rules.
+ */
+
+/* Kit components set display, which would override the hidden attribute. */
+.bwcf [hidden] {
+	display: none !important;
+}
+
+/* The kit root fills the content area; the .wrap margins would frame it in grey. */
+.wrap.bwcf-wrap {
+	margin: 0;
+}
+
+.bwcf .bwcf-muted {
+	color: var(--bw-faint);
+	font-size: 12.5px;
+}
+
+.bwcf .bwcf-gap {
+	margin-top: var(--bw-space-4);
+}
+
+.bwcf .bwcf-hint {
+	margin: 0;
+	color: var(--bw-muted);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+/* Section tabs. */
+.bwcf .bwcf-section-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bw-space-2);
+	margin-bottom: var(--bw-space-4);
+}
+
+.bwcf .bwcf-section-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: var(--bw-control-h);
+	padding: 0 14px;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface);
+	color: var(--bw-ink);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bwcf .bwcf-section-tab.is-custom {
+	border-style: dashed;
+}
+
+.bwcf .bwcf-section-tab[aria-selected="true"] {
+	border-color: var(--bw-mint);
+	box-shadow: inset 0 -2px 0 var(--bw-mint);
+}
+
+.bwcf .bwcf-section-tab:focus-visible,
+.bwcf .bwcf-item__name:focus-visible,
+.bwcf .bwcf-panel__tabs button:focus-visible {
+	outline: 2px solid var(--bw-focus);
+	outline-offset: 2px;
+}
+
+.bwcf .bwcf-count {
+	min-width: 22px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: var(--bw-surface-2);
+	color: var(--bw-muted);
+	font-size: 11.5px;
+	text-align: center;
+}
+
+/* Editor columns. */
+.bwcf .bwcf-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: var(--bw-space-4);
+	align-items: start;
+}
+
+.bwcf .bwcf-columns > .bw-card {
+	margin-top: 0;
+}
+
+.bwcf .bwcf-panel {
+	position: sticky;
+	top: 46px;
+	max-height: calc(100vh - 120px);
+	overflow: auto;
+}
+
+.bwcf .bwcf-add {
+	flex-wrap: nowrap;
+}
+
+.bwcf .bwcf-add .bw-select {
+	width: auto;
+	min-width: 190px;
+}
+
+/* Field list. */
+.bwcf .bwcf-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: var(--bw-space-3) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bwcf .bwcf-item {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 8px 10px;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+}
+
+.bwcf .bwcf-item.is-selected {
+	border-color: var(--bw-mint);
+	box-shadow: 0 0 0 1px var(--bw-mint);
+}
+
+.bwcf .bwcf-item.is-disabled .bwcf-item__main {
+	opacity: 0.55;
+}
+
+.bwcf .bwcf-item.is-dragging {
+	opacity: 0.4;
+}
+
+.bwcf .bwcf-item.is-over {
+	border-top: 2px solid var(--bw-mint);
+}
+
+.bwcf .bwcf-item__grip {
+	color: var(--bw-faint);
+	cursor: grab;
+}
+
+.bwcf .bwcf-item__main {
+	min-width: 0;
+}
+
+.bwcf .bwcf-item__name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px;
+	max-width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--bw-ink);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.bwcf .bwcf-item__name code {
+	color: var(--bw-muted);
+	font-size: 11.5px;
+	background: none;
+}
+
+.bwcf .bwcf-item__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 4px;
+}
+
+.bwcf .bwcf-item__actions {
+	display: flex;
+	gap: 4px;
+}
+
+.bwcf .bwcf-item .bw-switch span:last-child {
+	font-size: 12px;
+}
+
+.bwcf .bwcf-list-foot {
+	margin-top: var(--bw-space-4);
+	padding-top: var(--bw-space-3);
+	border-top: 1px solid var(--bw-line);
+}
+
+/* Field panel. */
+.bwcf .bwcf-panel__head {
+	margin-bottom: var(--bw-space-3);
+}
+
+.bwcf .bwcf-panel__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: var(--bw-space-4);
+	border-bottom: 1px solid var(--bw-line);
+}
+
+.bwcf .bwcf-panel__tabs button {
+	padding: 8px 12px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--bw-muted);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bwcf .bwcf-panel__tabs button[aria-selected="true"] {
+	border-bottom-color: var(--bw-mint);
+	color: var(--bw-ink);
+}
+
+.bwcf .bwcf-panel__body.bw-fields {
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.bwcf .bwcf-filetypes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+
+/* Options. */
+.bwcf .bwcf-options {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.bwcf .bwcf-options__row {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) 90px auto;
+	align-items: center;
+	gap: 6px;
+}
+
+.bwcf .bwcf-options__head {
+	color: var(--bw-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* Conditions. */
+.bwcf .bwcf-rules {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.bwcf .bwcf-rule {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 8px;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+}
+
+.bwcf .bwcf-rule > .bw-select,
+.bwcf .bwcf-rule > .bw-input {
+	width: auto;
+	min-width: 140px;
+	flex: 1 1 140px;
+}
+
+.bwcf .bwcf-rule select[multiple] {
+	height: auto;
+	min-height: 84px;
+}
+
+.bwcf .bwcf-lookup {
+	flex: 1 1 220px;
+	min-width: 200px;
+}
+
+.bwcf .bwcf-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 6px;
+}
+
+.bwcf .bwcf-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.bwcf .bwcf-chip__remove {
+	padding: 0 2px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.bwcf .bwcf-lookup__results {
+	display: flex;
+	flex-direction: column;
+	margin-top: 4px;
+}
+
+.bwcf .bwcf-lookup__item {
+	padding: 6px 8px;
+	border: 0;
+	border-bottom: 1px solid var(--bw-line);
+	background: var(--bw-surface);
+	color: var(--bw-ink);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.bwcf .bwcf-lookup__item:hover,
+.bwcf .bwcf-lookup__item:focus-visible {
+	background: var(--bw-surface-2);
+}
+
+.bwcf .bwcf-messages .bw-notice {
+	margin-bottom: var(--bw-space-3);
+}
+
+/* Settings, tools and about. */
+.bwcf .bwcf-tools-grid,
+.bwcf .bwcf-about-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: var(--bw-space-4);
+	margin-top: var(--bw-space-4);
+}
+
+.bwcf .bwcf-tools-grid .bw-card,
+.bwcf .bwcf-about-grid .bw-card {
+	margin-top: 0;
+}
+
+.bwcf .bwcf-code-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	line-height: 2;
+}
+
+.bwcf .bwcf-about-address {
+	font-style: normal;
+	line-height: 1.8;
+}
+
+.bwcf .bwcf-about-bank {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 8px 16px;
+	margin: 12px 0;
+}
+
+.bwcf .bwcf-about-bank dt {
+	color: var(--bw-muted);
+	font-weight: 600;
+}
+
+.bwcf .bwcf-about-bank dd {
+	margin: 0;
+}
+
+@media (max-width: 1100px) {
+	.bwcf .bwcf-columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bwcf .bwcf-panel {
+		position: static;
+		max-height: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.bwcf .bwcf-item {
+		grid-template-columns: 20px minmax(0, 1fr);
+	}
+
+	.bwcf .bwcf-item > .bw-switch,
+	.bwcf .bwcf-item__actions {
+		grid-column: 2;
+	}
+
+	.bwcf .bwcf-add {
+		flex-wrap: wrap;
+	}
+
+	.bwcf .bwcf-options__row {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+}

@@ -1,0 +1,2639 @@
+/*
+ * Beziworld Admin UI 1.0
+ *
+ * Shared design kit for Beziworld plugin screens in wp-admin, matching the
+ * beziworld.eu visual language: deep teal ground (#061114), cyan (#27CECF)
+ * and mint (#2AC78D) accents, glass cards and generous rounding.
+ *
+ * Everything is scoped under .bw-ui so the rest of wp-admin is untouched.
+ * Themes: data-bw-theme="dark" (default), "light", or "auto" (follows the
+ * operating system). No remote fonts or assets are loaded.
+ */
+
+.bw-ui {
+	--bw-bg: #061114;
+	--bw-bg-glow-1: rgba(39, 206, 207, 0.14);
+	--bw-bg-glow-2: rgba(42, 199, 141, 0.10);
+	--bw-surface: rgba(13, 36, 40, 0.72);
+	--bw-surface-solid: #0b2024;
+	--bw-surface-2: rgba(255, 255, 255, 0.04);
+	--bw-line: rgba(255, 255, 255, 0.09);
+	--bw-line-strong: rgba(255, 255, 255, 0.16);
+	--bw-ink: #eaf7f4;
+	--bw-muted: #93b0ab;
+	--bw-faint: #7d9b96;
+	--bw-cyan: #27cecf;
+	--bw-mint: #2ac78d;
+	--bw-accent-ink: #042019;
+	--bw-danger: #f87171;
+	--bw-danger-bg: rgba(248, 113, 113, 0.10);
+	--bw-warn: #f2b45a;
+	--bw-warn-bg: rgba(242, 180, 90, 0.10);
+	--bw-ok-bg: rgba(42, 199, 141, 0.12);
+	--bw-info-bg: rgba(39, 206, 207, 0.10);
+	--bw-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.8);
+	--bw-radius: 18px;
+	--bw-radius-sm: 11px;
+	--bw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
+	--bw-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+	--bw-focus: 0 0 0 3px rgba(39, 206, 207, 0.45);
+	/* Layout tokens: one control height and a 4/8/12/16/24 spacing scale. */
+	--bw-control-h: 40px;
+	--bw-control-h-sm: 32px;
+	--bw-label-h: 18px;
+	--bw-field-gap: 6px;
+	--bw-space-1: 4px;
+	--bw-space-2: 8px;
+	--bw-space-3: 12px;
+	--bw-space-4: 16px;
+	--bw-space-5: 24px;
+
+	color-scheme: dark;
+	position: relative;
+	margin: 0 0 0 -20px;
+	padding: 28px 32px 56px;
+	min-height: calc(100vh - 32px);
+	box-sizing: border-box;
+	color: var(--bw-ink);
+	font-family: var(--bw-font);
+	font-size: 14px;
+	line-height: 1.55;
+	background:
+		radial-gradient(90% 55% at 100% -10%, var(--bw-bg-glow-1), transparent 60%),
+		radial-gradient(60% 45% at -10% 30%, var(--bw-bg-glow-2), transparent 60%),
+		var(--bw-bg);
+}
+
+.bw-ui[data-bw-theme="light"] {
+	--bw-bg: #f3f8f7;
+	--bw-bg-glow-1: rgba(39, 206, 207, 0.16);
+	--bw-bg-glow-2: rgba(42, 199, 141, 0.10);
+	--bw-surface: rgba(255, 255, 255, 0.86);
+	--bw-surface-solid: #ffffff;
+	--bw-surface-2: rgba(6, 17, 20, 0.035);
+	--bw-line: rgba(6, 17, 20, 0.10);
+	--bw-line-strong: rgba(6, 17, 20, 0.18);
+	--bw-ink: #0b1f22;
+	--bw-muted: #4d6662;
+	--bw-faint: #5b726e;
+	--bw-cyan: #0b7a7b;
+	--bw-mint: #0f7a54;
+	--bw-accent-ink: #ffffff;
+	--bw-danger: #c0392b;
+	--bw-danger-bg: rgba(192, 57, 43, 0.08);
+	--bw-warn: #9a5b00;
+	--bw-warn-bg: rgba(242, 180, 90, 0.16);
+	--bw-ok-bg: rgba(19, 134, 93, 0.10);
+	--bw-info-bg: rgba(14, 143, 144, 0.08);
+	--bw-shadow: 0 24px 50px -36px rgba(6, 17, 20, 0.35);
+	--bw-focus: 0 0 0 3px rgba(14, 143, 144, 0.35);
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+	.bw-ui[data-bw-theme="auto"] {
+		--bw-bg: #f3f8f7;
+		--bw-bg-glow-1: rgba(39, 206, 207, 0.16);
+		--bw-bg-glow-2: rgba(42, 199, 141, 0.10);
+		--bw-surface: rgba(255, 255, 255, 0.86);
+		--bw-surface-solid: #ffffff;
+		--bw-surface-2: rgba(6, 17, 20, 0.035);
+		--bw-line: rgba(6, 17, 20, 0.10);
+		--bw-line-strong: rgba(6, 17, 20, 0.18);
+		--bw-ink: #0b1f22;
+		--bw-muted: #4d6662;
+		--bw-faint: #5b726e;
+		--bw-cyan: #0b7a7b;
+		--bw-mint: #0f7a54;
+		--bw-accent-ink: #ffffff;
+		--bw-danger: #c0392b;
+		--bw-danger-bg: rgba(192, 57, 43, 0.08);
+		--bw-warn: #9a5b00;
+		--bw-warn-bg: rgba(242, 180, 90, 0.16);
+		--bw-ok-bg: rgba(19, 134, 93, 0.10);
+		--bw-info-bg: rgba(14, 143, 144, 0.08);
+		--bw-shadow: 0 24px 50px -36px rgba(6, 17, 20, 0.35);
+		--bw-focus: 0 0 0 3px rgba(14, 143, 144, 0.35);
+		color-scheme: light;
+	}
+}
+
+@media (max-width: 782px) {
+	.bw-ui {
+		max-width: calc(100% + 10px);
+		margin-left: -10px;
+		padding: 18px 12px 96px;
+	}
+}
+
+.bw-ui {
+	/* The root reaches the right edge: it starts 20 px left of the content box. */
+	max-width: calc(100% + 20px);
+	overflow-x: clip;
+}
+
+.bw-ui *,
+.bw-ui *::before,
+.bw-ui *::after {
+	box-sizing: border-box;
+}
+
+.bw-ui h1,
+.bw-ui h2,
+.bw-ui h3,
+.bw-ui h4 {
+	color: var(--bw-ink);
+	margin: 0;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+.bw-ui p {
+	margin: 0;
+	font-size: 14px;
+}
+
+/*
+ * Plain links only: buttons and tabs drawn as links keep their own colours.
+ * The exclusions sit inside :where() so the rule stays as weak as a single
+ * class and every component rule below can override it.
+ */
+.bw-ui a:where(:not(.bw-btn, .bw-tab, .nav-tab, .button, .page-title-action, .components-button)) {
+	color: var(--bw-cyan);
+	text-decoration: none;
+}
+
+.bw-ui a:where(:not(.bw-btn, .bw-tab, .nav-tab, .button, .page-title-action, .components-button)):hover {
+	text-decoration: underline;
+}
+
+.bw-ui a.bw-btn,
+.bw-ui a.bw-btn:hover,
+.bw-ui a.bw-btn:focus,
+.bw-ui a.bw-btn:active {
+	color: var(--bw-ink);
+	text-decoration: none;
+}
+
+.bw-ui a.bw-btn--primary,
+.bw-ui a.bw-btn--primary:hover,
+.bw-ui a.bw-btn--primary:focus,
+.bw-ui a.bw-btn--primary:active {
+	color: var(--bw-accent-ink);
+}
+
+.bw-ui :focus-visible {
+	outline: none;
+	box-shadow: var(--bw-focus);
+}
+
+/* Header */
+.bw-header {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: var(--bw-space-3) var(--bw-space-5);
+	margin-bottom: 22px;
+}
+
+.bw-header__brand {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.bw-header__logo {
+	color: var(--bw-ink);
+	flex: none;
+}
+
+.bw-header__title,
+.bw-ui .bw-header__title {
+	margin: 0;
+	color: var(--bw-ink);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.bw-header__meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 3px;
+	color: var(--bw-muted);
+	font-size: 12.5px;
+}
+
+.bw-header__actions {
+	margin-left: auto;
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Tabs */
+/* One row of tabs; it scrolls sideways when it does not fit. */
+.bw-tabs {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 6px;
+	padding: 5px;
+	margin-bottom: 20px;
+	border: 1px solid var(--bw-line);
+	border-radius: 999px;
+	background: var(--bw-surface-2);
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	scroll-padding-inline: 12px;
+}
+
+.bw-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+/* Fade at the edge where more tabs are hidden. */
+.bw-tabs--more {
+	-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+	mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+}
+
+.bw-tabs--before {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 48px);
+	mask-image: linear-gradient(90deg, transparent, #000 48px);
+}
+
+.bw-tabs--before.bw-tabs--more {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+.bw-tab {
+	flex: none;
+	white-space: nowrap;
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: var(--bw-muted);
+	font: 600 13.5px/1 var(--bw-font);
+	padding: 10px 16px;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: color 0.2s, background 0.2s;
+}
+
+.bw-tab:hover {
+	color: var(--bw-ink);
+}
+
+/* Tabs rendered as links between screens of the same plugin. */
+.bw-ui a.bw-tab {
+	display: inline-flex;
+	align-items: center;
+	color: var(--bw-muted);
+	text-decoration: none;
+}
+
+.bw-ui a.bw-tab:hover,
+.bw-ui a.bw-tab:focus {
+	color: var(--bw-ink);
+}
+
+.bw-ui a.bw-tab:focus {
+	box-shadow: none;
+}
+
+.bw-ui a.bw-tab:focus-visible {
+	box-shadow: var(--bw-focus);
+}
+
+.bw-tab[aria-current="page"],
+.bw-ui a.bw-tab[aria-current="page"],
+.bw-ui a.bw-tab[aria-current="page"]:hover,
+.bw-ui a.bw-tab[aria-current="page"]:focus,
+.bw-tab[aria-selected="true"] {
+	color: var(--bw-accent-ink);
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+}
+
+/* Cards */
+.bw-card {
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius);
+	background: var(--bw-surface);
+	backdrop-filter: blur(18px);
+	box-shadow: var(--bw-shadow);
+	padding: var(--bw-space-5);
+}
+
+.bw-card + .bw-card {
+	margin-top: var(--bw-space-4);
+}
+
+.bw-card__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--bw-space-3) var(--bw-space-5);
+	margin-bottom: var(--bw-space-4);
+}
+
+.bw-card__title {
+	font-size: 16.5px;
+}
+
+.bw-card__lead {
+	color: var(--bw-muted);
+	margin-top: 4px;
+	max-width: 72ch;
+}
+
+.bw-eyebrow {
+	display: inline-block;
+	margin-bottom: 8px;
+	font: 600 11px/1 var(--bw-mono);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--bw-cyan);
+}
+
+/* Buttons */
+.bw-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--bw-space-2);
+	height: var(--bw-control-h);
+	padding: 0 var(--bw-space-4);
+	border: 1px solid var(--bw-line-strong);
+	border-radius: 999px;
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	font: 600 13.5px/1.2 var(--bw-font);
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s, transform 0.15s, filter 0.2s;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.bw-btn:hover {
+	border-color: var(--bw-cyan);
+	text-decoration: none;
+}
+
+.bw-btn:active {
+	transform: translateY(1px);
+}
+
+.bw-btn[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+}
+
+.bw-btn--primary {
+	border-color: transparent;
+	color: var(--bw-accent-ink);
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+}
+
+.bw-btn--primary:hover {
+	filter: brightness(1.06);
+}
+
+.bw-btn--ghost {
+	border-color: transparent;
+	background: transparent;
+	color: var(--bw-muted);
+}
+
+.bw-btn--ghost:hover {
+	color: var(--bw-ink);
+	background: var(--bw-surface-2);
+}
+
+.bw-btn--danger {
+	color: var(--bw-danger);
+	border-color: transparent;
+	background: transparent;
+}
+
+.bw-btn--danger:hover {
+	border-color: var(--bw-danger);
+	background: var(--bw-danger-bg);
+}
+
+.bw-btn--sm {
+	height: var(--bw-control-h-sm);
+	padding: 0 var(--bw-space-3);
+	font-size: 12.5px;
+}
+
+.bw-btn--icon {
+	width: var(--bw-control-h-sm);
+	height: var(--bw-control-h-sm);
+	padding: 0;
+}
+
+/* Buttons placed in a row of fields line up with the controls, not with the labels. */
+.bw-fields > .bw-btn {
+	height: var(--bw-control-h);
+	margin-top: calc(var(--bw-label-h) + var(--bw-field-gap));
+	justify-self: start;
+	align-self: start;
+}
+
+/* A group of buttons or of a control and its button. */
+.bw-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bw-space-2);
+}
+
+.bw-row > .bw-input,
+.bw-row > .bw-select {
+	flex: 1 1 180px;
+	width: auto;
+}
+
+.bw-row > .bw-btn {
+	height: var(--bw-control-h);
+}
+
+/*
+ * Form fields: label on one line of fixed height, then the control, then the
+ * help text. Every field has the same structure, so in a row the controls
+ * start at the same height whatever the label or help text.
+ */
+.bw-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bw-field-gap);
+	min-width: 0;
+}
+
+.bw-field__label {
+	display: block;
+	height: var(--bw-label-h);
+	overflow: hidden;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: var(--bw-label-h);
+	color: var(--bw-muted);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.bw-field__hint {
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: var(--bw-faint);
+}
+
+/* Switches and single controls sit in a box of the control height, centred. */
+.bw-field > .bw-switch {
+	min-height: var(--bw-control-h);
+}
+
+.bw-field > .bw-switch + .bw-switch {
+	margin-top: calc(var(--bw-space-1) * -1);
+}
+
+.bw-ui .bw-input,
+.bw-ui .bw-select,
+.bw-ui .bw-textarea {
+	width: 100%;
+	height: var(--bw-control-h);
+	min-height: var(--bw-control-h);
+	margin: 0;
+	padding: 0 var(--bw-space-3);
+	border: 1px solid var(--bw-line-strong);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-solid);
+	color: var(--bw-ink);
+	font: 400 14px/1.4 var(--bw-font);
+	box-shadow: none;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+/*
+ * The select keeps its own colours in every state. wp-admin colours selects
+ * blue on hover and focus with selectors that otherwise win over .bw-ui, which
+ * leaves the value and the opened option list unreadable on a dark surface.
+ */
+.bw-ui .bw-select {
+	-webkit-appearance: none;
+	appearance: none;
+	padding-right: 34px;
+	background-color: var(--bw-surface-solid);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%2393b0ab' d='M5 7l5 5 5-5z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	background-size: 16px 16px;
+	color: var(--bw-ink);
+	cursor: pointer;
+	text-overflow: ellipsis;
+}
+
+.bw-ui .bw-select:hover {
+	border-color: var(--bw-cyan);
+	color: var(--bw-ink);
+}
+
+.bw-ui .bw-select:focus,
+.bw-ui .bw-select:active {
+	color: var(--bw-ink);
+}
+
+.bw-ui .bw-select option,
+.bw-ui .bw-select optgroup {
+	background-color: var(--bw-surface-solid);
+	color: var(--bw-ink);
+}
+
+.bw-ui .bw-select option:checked {
+	background-color: var(--bw-cyan);
+	color: var(--bw-accent-ink);
+}
+
+.bw-ui .bw-textarea {
+	height: auto;
+	min-height: 90px;
+	padding: var(--bw-space-2) var(--bw-space-3);
+	resize: vertical;
+}
+
+.bw-ui .bw-input:focus,
+.bw-ui .bw-select:focus,
+.bw-ui .bw-textarea:focus {
+	border-color: var(--bw-cyan);
+	box-shadow: var(--bw-focus);
+	outline: none;
+}
+
+.bw-ui .bw-input--num {
+	font-variant-numeric: tabular-nums;
+}
+
+.bw-fields > .bw-field--wide {
+	grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+	.bw-fields > .bw-field--wide {
+		grid-column: auto;
+	}
+}
+
+/* A switch without a label next to labelled fields lines up with their controls. */
+.bw-grid:has(> .bw-field) > .bw-switch,
+.bw-fields:has(> .bw-field) > .bw-switch {
+	min-height: var(--bw-control-h);
+	margin-top: calc(var(--bw-label-h) + var(--bw-field-gap));
+}
+
+/* A row of fields: equal columns, every field starts at the top. */
+.bw-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	align-items: start;
+	gap: var(--bw-space-3) var(--bw-space-4);
+}
+
+.bw-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	align-items: start;
+	gap: var(--bw-space-4);
+}
+
+/* Switch */
+.bw-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	user-select: none;
+	color: var(--bw-ink);
+	font-size: 13.5px;
+}
+
+.bw-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.bw-switch__track {
+	position: relative;
+	flex: none;
+	width: 40px;
+	height: 22px;
+	border-radius: 999px;
+	background: var(--bw-line-strong);
+	transition: background 0.2s;
+}
+
+.bw-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.2s;
+}
+
+.bw-switch input:checked + .bw-switch__track {
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+}
+
+.bw-switch input:checked + .bw-switch__track::after {
+	transform: translateX(18px);
+}
+
+.bw-switch input:focus-visible + .bw-switch__track {
+	box-shadow: var(--bw-focus);
+}
+
+/* Check list (multi select) */
+.bw-checklist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	max-height: 210px;
+	overflow: auto;
+	padding: 2px;
+}
+
+.bw-check {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--bw-space-2);
+	min-height: var(--bw-control-h-sm);
+	padding: 0 var(--bw-space-3);
+	border: 1px solid var(--bw-line-strong);
+	border-radius: 999px;
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.bw-check input {
+	margin: 0;
+	accent-color: var(--bw-cyan);
+}
+
+.bw-check--on {
+	border-color: var(--bw-cyan);
+	background: var(--bw-info-bg);
+}
+
+/* Badges and chips */
+.bw-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font: 600 11.5px/1.4 var(--bw-font);
+	background: var(--bw-surface-2);
+	color: var(--bw-muted);
+	border: 1px solid var(--bw-line);
+	white-space: nowrap;
+}
+
+.bw-badge--ok {
+	color: var(--bw-mint);
+	background: var(--bw-ok-bg);
+	border-color: transparent;
+}
+
+.bw-badge--warn {
+	color: var(--bw-warn);
+	background: var(--bw-warn-bg);
+	border-color: transparent;
+}
+
+.bw-badge--danger {
+	color: var(--bw-danger);
+	background: var(--bw-danger-bg);
+	border-color: transparent;
+}
+
+.bw-badge--info {
+	color: var(--bw-cyan);
+	background: var(--bw-info-bg);
+	border-color: transparent;
+}
+
+.bw-mono {
+	font-family: var(--bw-mono);
+	font-size: 12.5px;
+}
+
+/* Notices */
+.bw-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 16px;
+	border-radius: var(--bw-radius-sm);
+	border: 1px solid var(--bw-line);
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	margin-bottom: 14px;
+}
+
+.bw-notice--success {
+	border-color: transparent;
+	background: var(--bw-ok-bg);
+}
+
+.bw-notice--error {
+	border-color: transparent;
+	background: var(--bw-danger-bg);
+}
+
+.bw-notice--warn {
+	border-color: transparent;
+	background: var(--bw-warn-bg);
+}
+
+.bw-notice--info {
+	border-color: transparent;
+	background: var(--bw-info-bg);
+}
+
+.bw-notice__body {
+	flex: 1;
+	min-width: 0;
+}
+
+/*
+ * Notices share the content grid: the same inset as cards, 16 px from the
+ * tabs above and from the card that follows, never glued to a neighbour.
+ */
+.bw-ui .bw-notice {
+	margin: 0;
+}
+
+.bw-ui .bw-notice + .bw-card,
+.bw-ui .bw-card + .bw-notice,
+.bw-ui .bw-notice + .bw-notice,
+.bw-ui .bw-wp-notices-slot:not(:empty) + .bw-notice {
+	margin-top: var(--bw-space-4);
+}
+
+.bw-ui .bw-tabs + .bw-wp-notices-slot:empty + .bw-notice,
+.bw-ui .bw-tabs + .bw-notice {
+	margin-top: 0;
+}
+
+.bw-ui .bw-notice:has(+ .bw-card) {
+	margin-bottom: 0;
+}
+
+.bw-ui .bw-card .bw-notice {
+	margin-top: var(--bw-space-3);
+	margin-bottom: var(--bw-space-3);
+}
+
+.bw-ui > .bw-notice:last-child,
+.bw-ui .bw-card .bw-notice:last-child {
+	margin-bottom: 0;
+}
+
+/* WordPress admin notices moved into the screen by the application. */
+.bw-ui .bw-wp-notices {
+	display: none;
+}
+
+.bw-ui .bw-wp-notices-slot:empty {
+	display: none;
+}
+
+.bw-ui .bw-wp-notices-slot {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bw-space-3);
+	margin: 0 0 var(--bw-space-4);
+}
+
+.bw-ui .bw-wp-notices-slot .notice,
+.bw-ui .bw-wp-notices-slot .updated,
+.bw-ui .bw-wp-notices-slot .error,
+.bw-ui .bw-wp-notices-slot .update-nag {
+	position: relative;
+	display: block;
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px solid var(--bw-line);
+	border-left-width: 4px;
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-solid);
+	color: var(--bw-ink);
+	box-shadow: none;
+}
+
+.bw-ui .bw-wp-notices-slot a {
+	color: var(--bw-cyan);
+	font-weight: 600;
+}
+
+.bw-ui .bw-wp-notices-slot .notice-success,
+.bw-ui .bw-wp-notices-slot .updated {
+	border-left-color: var(--bw-mint);
+}
+
+.bw-ui .bw-wp-notices-slot .notice-error,
+.bw-ui .bw-wp-notices-slot .error {
+	border-left-color: #e05d4f;
+}
+
+.bw-ui .bw-wp-notices-slot .notice-warning {
+	border-left-color: #f2b45a;
+}
+
+.bw-ui .bw-wp-notices-slot .notice-info {
+	border-left-color: var(--bw-cyan);
+}
+
+.bw-ui .bw-wp-notices-slot .notice p {
+	margin: 0;
+	padding: 0;
+	color: var(--bw-ink);
+}
+
+.bw-ui .bw-wp-notices-slot .notice.is-dismissible {
+	padding-right: 44px;
+}
+
+.bw-ui .bw-wp-notices-slot .notice-dismiss {
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--bw-muted);
+}
+
+/*
+ * Section menu on narrow screens: the tab strip gives way to the current
+ * section name and a menu button opening a list of all sections.
+ */
+.bw-nav-mobile {
+	display: none;
+}
+
+@media (max-width: 782px) {
+	.bw-ui .bw-tabs {
+		display: none;
+	}
+
+	.bw-nav-mobile {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--bw-space-3);
+		margin-bottom: var(--bw-space-4);
+		padding: var(--bw-space-2) var(--bw-space-2) var(--bw-space-2) var(--bw-space-4);
+		border: 1px solid var(--bw-line);
+		border-radius: var(--bw-radius);
+		background: var(--bw-surface-2);
+	}
+
+	.bw-nav-mobile__current {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--bw-space-2);
+		font-weight: 700;
+		color: var(--bw-ink);
+	}
+
+	.bw-nav-mobile__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.bw-nav-sheet {
+		position: absolute;
+		z-index: 9995;
+		top: calc(100% + 6px);
+		left: 0;
+		right: 0;
+		margin: 0;
+		padding: 6px;
+		list-style: none;
+		border: 1px solid var(--bw-line-strong);
+		border-radius: var(--bw-radius);
+		background: var(--bw-surface-solid);
+		box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55);
+	}
+
+	.bw-nav-sheet li {
+		margin: 0;
+	}
+
+	.bw-nav-sheet__item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		min-height: 44px;
+		padding: 10px 14px;
+		border: 0;
+		border-radius: var(--bw-radius-sm);
+		background: transparent;
+		color: var(--bw-ink);
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.bw-nav-sheet__item:hover,
+	.bw-nav-sheet__item:focus-visible {
+		background: var(--bw-surface-2);
+	}
+
+	.bw-nav-sheet__item.is-active {
+		background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+		color: var(--bw-accent-ink);
+		font-weight: 700;
+	}
+}
+
+/* Tables */
+.bw-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+}
+
+.bw-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13.5px;
+}
+
+.bw-table th,
+.bw-table td {
+	padding: 11px 14px;
+	border-bottom: 1px solid var(--bw-line);
+	text-align: left;
+	vertical-align: middle;
+}
+
+.bw-table th {
+	font: 600 11.5px/1.3 var(--bw-mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--bw-muted);
+	background: var(--bw-surface-2);
+	white-space: nowrap;
+}
+
+/* Row headers read as text, not as column captions. */
+.bw-table tbody th {
+	font: 400 13.5px/1.4 var(--bw-font);
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--bw-ink);
+	white-space: normal;
+	background: var(--bw-surface-solid);
+}
+
+.bw-table tr:last-child td,
+.bw-table tr:last-child th {
+	border-bottom: 0;
+}
+
+.bw-table--matrix th:first-child,
+.bw-table--matrix td:first-child {
+	position: sticky;
+	left: 0;
+	background: var(--bw-surface-solid);
+	z-index: 1;
+}
+
+.bw-table--matrix {
+	table-layout: fixed;
+}
+
+.bw-table--matrix th:first-child,
+.bw-table--matrix td:first-child {
+	width: 34%;
+}
+
+.bw-table--matrix th:not(:first-child) {
+	text-align: center;
+}
+
+.bw-table--matrix td {
+	text-align: center;
+}
+
+.bw-table--matrix td .bw-switch {
+	justify-content: center;
+}
+
+.bw-table--matrix td:first-child {
+	text-align: left;
+}
+
+/* Empty state */
+.bw-empty {
+	text-align: center;
+	padding: 36px 16px;
+	color: var(--bw-muted);
+}
+
+.bw-ui .bw-empty__title {
+	font-size: 16px;
+	color: var(--bw-ink);
+	margin-bottom: 6px;
+}
+
+/* The action below the empty-state text stands apart from it. */
+.bw-ui .bw-empty > :where(:not(.bw-empty__title) + *) {
+	margin-top: var(--bw-space-4);
+}
+
+/* Footer */
+.bw-footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	margin-top: 28px;
+	color: var(--bw-faint);
+	font-size: 12.5px;
+}
+
+.bw-loading {
+	color: var(--bw-muted);
+}
+
+.bw-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bw-ui *,
+	.bw-ui *::before,
+	.bw-ui *::after {
+		transition: none !important;
+	}
+}
+
+/* Icons and tool buttons */
+.bw-icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+.bw-btn--tool {
+	gap: 6px;
+}
+
+.bw-btn--icon .bw-icon {
+	margin: 0 auto;
+}
+
+/* Primary save action: inline on wide screens, a bar fixed at the bottom on narrow ones. */
+/*
+ * Save actions live in an action bar: the footer of the card with a top
+ * separator, 24 px from the last field, button aligned right. A bar that
+ * follows cards instead of sitting inside one is drawn as its own strip.
+ * On narrow screens it becomes the sticky bottom bar.
+ */
+.bw-savebar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--bw-space-3);
+	margin-top: var(--bw-space-5);
+	padding-top: var(--bw-space-4);
+	border-top: 1px solid var(--bw-line);
+}
+
+.bw-card + .bw-savebar,
+.bw-ui > div > .bw-savebar,
+.bw-notice + .bw-savebar {
+	margin-top: var(--bw-space-4);
+	padding: var(--bw-space-4) var(--bw-space-5);
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius);
+	background: var(--bw-surface);
+}
+
+.bw-savebar__status {
+	display: block;
+	margin-right: auto;
+	font-size: 12.5px;
+	color: var(--bw-muted);
+}
+
+.bw-savebar__status.is-dirty {
+	color: var(--bw-warn);
+	font-weight: 600;
+}
+
+@media (max-width: 782px) {
+	.bw-header {
+		margin-bottom: var(--bw-space-4);
+	}
+
+	.bw-header__logo {
+		width: 104px;
+		height: auto;
+	}
+
+	.bw-header__brand {
+		gap: var(--bw-space-3);
+	}
+
+	.bw-header__title,
+	.bw-ui .bw-header__title {
+		font-size: 18px;
+	}
+
+	.bw-tabs {
+		width: 100%;
+		border-radius: var(--bw-radius-sm);
+		margin-bottom: var(--bw-space-4);
+	}
+
+	.bw-card {
+		padding: var(--bw-space-4);
+	}
+
+	.bw-savebar {
+		position: fixed;
+		z-index: 9990;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		justify-content: space-between;
+		margin: 0;
+		padding: var(--bw-space-3) var(--bw-space-4) calc(var(--bw-space-3) + env(safe-area-inset-bottom, 0px));
+		border: 0;
+		border-top: 1px solid var(--bw-line-strong);
+		border-radius: 0;
+		background: var(--bw-surface-solid);
+		box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, 0.45);
+	}
+
+	.bw-card + .bw-savebar,
+	.bw-ui > div > .bw-savebar,
+	.bw-notice + .bw-savebar {
+		margin: 0;
+		padding: var(--bw-space-3) var(--bw-space-4) calc(var(--bw-space-3) + env(safe-area-inset-bottom, 0px));
+		border: 0;
+		border-top: 1px solid var(--bw-line-strong);
+		border-radius: 0;
+		background: var(--bw-surface-solid);
+	}
+}
+
+@media (max-width: 600px) {
+	.bw-btn--tool:not(.bw-btn--icon) .bw-btn__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.bw-btn--tool:not(.bw-btn--icon) {
+		width: var(--bw-control-h-sm);
+		padding: 0;
+	}
+
+	.bw-fields {
+		grid-template-columns: 1fr;
+	}
+
+	.bw-grid {
+		grid-template-columns: 1fr;
+	}
+
+	/* Full width controls in one column. */
+	.bw-fields > .bw-btn {
+		justify-self: stretch;
+	}
+}
+
+/* Wide tables scroll inside their frame, with the first column and the header kept in view. */
+.bw-table-wrap {
+	max-width: 100%;
+	-webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 782px) {
+	.bw-table-wrap {
+		max-height: 70vh;
+		overflow: auto;
+	}
+
+	.bw-table thead th {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		background: var(--bw-surface-solid);
+	}
+
+	.bw-table thead th:first-child {
+		z-index: 3;
+	}
+}
+
+/* WordPress enlarges checkboxes on small screens; inside chips they keep the kit size. */
+.bw-ui .bw-check input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	margin: 0;
+}
+
+.bw-ui .bw-check input[type="checkbox"]:checked::before {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+}
+
+@media (max-width: 782px) {
+	/* A backdrop filter would make the card the frame of the fixed save bar. */
+	.bw-card {
+		backdrop-filter: none;
+		background: var(--bw-surface-solid);
+	}
+}
+
+/*
+ * WordPress core markup inside a kit screen.
+ *
+ * Screens rendered in PHP add the .bw-ui--wp modifier to the kit root. The
+ * rules below restyle the markup WordPress itself produces on such screens
+ * (Settings API tables, list tables, post boxes, buttons, form controls,
+ * notices and block editor components) with the kit tokens, so every field
+ * name, nonce, action and script hook stays untouched. Each selector starts
+ * with .bw-ui.bw-ui--wp, which outranks the ordinary wp-admin rules it replaces
+ * and leaves screens rendered by a script untouched. Exclusions are wrapped in
+ * :where() so state rules (disabled, current, destructive) can still win.
+ */
+.bw-ui.bw-ui--wp {
+	--wp-admin-theme-color: var(--bw-cyan);
+	--wp-admin-theme-color-darker-10: var(--bw-cyan);
+	--wp-admin-theme-color-darker-20: var(--bw-cyan);
+	--wp-components-color-accent: var(--bw-cyan);
+	--wp-components-color-foreground: var(--bw-ink);
+	--wp-components-color-background: var(--bw-surface-solid);
+}
+
+/* Screen body: the space between the tabs and the footer. */
+.bw-ui.bw-ui--wp .bw-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bw-space-4);
+	min-width: 0;
+}
+
+.bw-ui.bw-ui--wp .bw-body > * {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.bw-ui.bw-ui--wp .wp-header-end {
+	display: none;
+}
+
+/* PHP screens keep the tab strip on narrow screens; it scrolls sideways. */
+@media (max-width: 782px) {
+	.bw-ui.bw-ui--wp .bw-tabs {
+		display: flex;
+	}
+}
+
+/* Typography */
+.bw-ui.bw-ui--wp,
+.bw-ui.bw-ui--wp p,
+.bw-ui.bw-ui--wp li,
+.bw-ui.bw-ui--wp label,
+.bw-ui.bw-ui--wp legend,
+.bw-ui.bw-ui--wp dt,
+.bw-ui.bw-ui--wp dd,
+.bw-ui.bw-ui--wp address,
+.bw-ui.bw-ui--wp caption {
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp h1,
+.bw-ui.bw-ui--wp h2,
+.bw-ui.bw-ui--wp h3,
+.bw-ui.bw-ui--wp h4 {
+	padding: 0;
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .bw-body h2 {
+	margin: var(--bw-space-2) 0 0;
+	font-size: 16.5px;
+	line-height: 1.35;
+}
+
+.bw-ui.bw-ui--wp .bw-body h3 {
+	margin: var(--bw-space-2) 0 0;
+	font-size: 14.5px;
+}
+
+.bw-ui.bw-ui--wp .description,
+.bw-ui.bw-ui--wp p.description,
+.bw-ui.bw-ui--wp span.description,
+.bw-ui.bw-ui--wp .howto,
+.bw-ui.bw-ui--wp .form-table td p.description {
+	color: var(--bw-faint);
+	font-size: 12.5px;
+	font-style: normal;
+}
+
+.bw-ui.bw-ui--wp a:where(:not(.bw-btn, .bw-tab, .button, .nav-tab, .page-title-action, .components-button)) {
+	color: var(--bw-cyan);
+}
+
+.bw-ui.bw-ui--wp a:where(:not(.bw-btn, .bw-tab, .button, .nav-tab, .page-title-action, .components-button)):focus {
+	box-shadow: var(--bw-focus);
+	outline: none;
+}
+
+.bw-ui.bw-ui--wp code,
+.bw-ui.bw-ui--wp kbd {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	font-family: var(--bw-mono);
+	font-size: 12.5px;
+}
+
+.bw-ui.bw-ui--wp pre {
+	padding: var(--bw-space-3);
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	font-family: var(--bw-mono);
+	font-size: 12.5px;
+	overflow: auto;
+}
+
+.bw-ui.bw-ui--wp hr {
+	margin: var(--bw-space-2) 0;
+	border: 0;
+	border-top: 1px solid var(--bw-line);
+}
+
+/* Buttons */
+.bw-ui.bw-ui--wp .button,
+.bw-ui.bw-ui--wp .button-secondary,
+.bw-ui.bw-ui--wp .page-title-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--bw-space-2);
+	min-height: var(--bw-control-h-sm);
+	height: auto;
+	margin: 0;
+	padding: 0 var(--bw-space-4);
+	border: 1px solid var(--bw-line-strong);
+	border-radius: 999px;
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	font: 600 13px/1.2 var(--bw-font);
+	text-decoration: none;
+	text-shadow: none;
+	box-shadow: none;
+	vertical-align: middle;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s, filter 0.2s;
+}
+
+.bw-ui.bw-ui--wp .button:hover,
+.bw-ui.bw-ui--wp .button-secondary:hover,
+.bw-ui.bw-ui--wp .page-title-action:hover {
+	border-color: var(--bw-cyan);
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .button:focus,
+.bw-ui.bw-ui--wp .page-title-action:focus {
+	border-color: var(--bw-cyan);
+	color: var(--bw-ink);
+	box-shadow: var(--bw-focus);
+	outline: none;
+}
+
+.bw-ui.bw-ui--wp .button-primary,
+.bw-ui.bw-ui--wp .button.button-primary {
+	border-color: transparent;
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+	color: var(--bw-accent-ink);
+}
+
+.bw-ui.bw-ui--wp .button-primary:hover,
+.bw-ui.bw-ui--wp .button-primary:focus,
+.bw-ui.bw-ui--wp .button.button-primary:hover,
+.bw-ui.bw-ui--wp .button.button-primary:focus {
+	border-color: transparent;
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+	color: var(--bw-accent-ink);
+	filter: brightness(1.06);
+}
+
+.bw-ui.bw-ui--wp .button.delete,
+.bw-ui.bw-ui--wp .button-link-delete,
+.bw-ui.bw-ui--wp .button.button-link-delete,
+.bw-ui.bw-ui--wp a.submitdelete {
+	border-color: transparent;
+	background: transparent;
+	color: var(--bw-danger);
+}
+
+.bw-ui.bw-ui--wp .button.delete:hover,
+.bw-ui.bw-ui--wp .button-link-delete:hover,
+.bw-ui.bw-ui--wp .button.button-link-delete:hover,
+.bw-ui.bw-ui--wp a.submitdelete:hover {
+	border-color: var(--bw-danger);
+	background: var(--bw-danger-bg);
+	color: var(--bw-danger);
+}
+
+.bw-ui.bw-ui--wp .button-link,
+.bw-ui.bw-ui--wp .button.button-link {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--bw-cyan);
+	font-weight: 600;
+}
+
+.bw-ui.bw-ui--wp .button-link:hover,
+.bw-ui.bw-ui--wp .button.button-link:hover {
+	background: none;
+	color: var(--bw-cyan);
+	text-decoration: underline;
+}
+
+.bw-ui.bw-ui--wp .button-small,
+.bw-ui.bw-ui--wp .button.button-small {
+	min-height: 26px;
+	padding: 0 var(--bw-space-3);
+	font-size: 12px;
+}
+
+.bw-ui.bw-ui--wp .button-large,
+.bw-ui.bw-ui--wp .button.button-large,
+.bw-ui.bw-ui--wp p.submit .button {
+	min-height: var(--bw-control-h);
+	padding: 0 var(--bw-space-5);
+}
+
+.bw-ui.bw-ui--wp .button[disabled],
+.bw-ui.bw-ui--wp .button:disabled,
+.bw-ui.bw-ui--wp .button.disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	filter: none;
+}
+
+.bw-ui.bw-ui--wp .button .dashicons {
+	margin: 0;
+	line-height: 1;
+	vertical-align: middle;
+}
+
+.bw-ui.bw-ui--wp p.submit {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bw-space-3);
+	margin: 0;
+	padding: 0;
+}
+
+/* Form controls */
+.bw-ui.bw-ui--wp input[type="text"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="search"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="email"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="url"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="tel"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="number"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="password"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="date"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="datetime-local"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="time"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp input[type="month"]:where(:not(.bw-input)),
+.bw-ui.bw-ui--wp select:where(:not(.bw-select)),
+.bw-ui.bw-ui--wp textarea:where(:not(.bw-textarea)) {
+	min-height: var(--bw-control-h-sm);
+	max-width: 100%;
+	margin: 0;
+	padding: 0 var(--bw-space-3);
+	border: 1px solid var(--bw-line-strong);
+	border-radius: var(--bw-radius-sm);
+	background-color: var(--bw-surface-solid);
+	color: var(--bw-ink);
+	font: 400 14px/1.4 var(--bw-font);
+	box-shadow: none;
+	vertical-align: middle;
+}
+
+.bw-ui.bw-ui--wp textarea:where(:not(.bw-textarea)) {
+	padding: var(--bw-space-2) var(--bw-space-3);
+	line-height: 1.5;
+}
+
+.bw-ui.bw-ui--wp select:where(:not(.bw-select)) {
+	-webkit-appearance: none;
+	appearance: none;
+	padding-right: 32px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%2393b0ab' d='M5 7l5 5 5-5z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 8px center;
+	background-size: 16px 16px;
+	cursor: pointer;
+}
+
+.bw-ui.bw-ui--wp select[multiple]:where(:not(.bw-select)) {
+	padding: var(--bw-space-1);
+	background-image: none;
+}
+
+.bw-ui.bw-ui--wp input:where(:not(.bw-input, [type="checkbox"], [type="radio"], [type="submit"], [type="button"], :disabled, [readonly])):hover,
+.bw-ui.bw-ui--wp select:where(:not(.bw-select, :disabled)):hover,
+.bw-ui.bw-ui--wp textarea:where(:not(.bw-textarea, :disabled, [readonly])):hover {
+	border-color: var(--bw-cyan);
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp input:where(:not(.bw-input, [type="checkbox"], [type="radio"], [type="submit"], [type="button"])):focus,
+.bw-ui.bw-ui--wp select:where(:not(.bw-select)):focus,
+.bw-ui.bw-ui--wp textarea:where(:not(.bw-textarea)):focus {
+	border-color: var(--bw-cyan);
+	color: var(--bw-ink);
+	box-shadow: var(--bw-focus);
+	outline: none;
+}
+
+.bw-ui.bw-ui--wp select:where(:not(.bw-select)) option,
+.bw-ui.bw-ui--wp select:where(:not(.bw-select)) optgroup {
+	background-color: var(--bw-surface-solid);
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp input:where(:not([type="checkbox"], [type="radio"]))[disabled],
+.bw-ui.bw-ui--wp input:where(:not([type="checkbox"], [type="radio"]))[readonly],
+.bw-ui.bw-ui--wp select[disabled],
+.bw-ui.bw-ui--wp textarea[disabled],
+.bw-ui.bw-ui--wp textarea[readonly] {
+	background-color: var(--bw-surface-2);
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp ::placeholder {
+	color: var(--bw-faint);
+	opacity: 1;
+}
+
+.bw-ui.bw-ui--wp .small-text {
+	width: 90px;
+}
+
+.bw-ui.bw-ui--wp .regular-text {
+	width: 100%;
+	max-width: 420px;
+}
+
+.bw-ui.bw-ui--wp .large-text {
+	width: 100%;
+}
+
+/* Native check boxes and radios, drawn by the browser in the kit accent. */
+.bw-ui.bw-ui--wp input[type="checkbox"],
+.bw-ui.bw-ui--wp input[type="radio"] {
+	-webkit-appearance: auto;
+	appearance: auto;
+	width: 16px;
+	min-width: 16px;
+	height: 16px;
+	margin: 0 6px 0 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	accent-color: var(--bw-cyan);
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+.bw-ui.bw-ui--wp input[type="checkbox"]::before,
+.bw-ui.bw-ui--wp input[type="radio"]::before {
+	content: none;
+}
+
+.bw-ui.bw-ui--wp input[type="checkbox"]:focus-visible,
+.bw-ui.bw-ui--wp input[type="radio"]:focus-visible {
+	outline: 2px solid var(--bw-cyan);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Settings API tables */
+.bw-ui.bw-ui--wp .form-table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+}
+
+.bw-ui.bw-ui--wp .form-table > tbody > tr {
+	border-bottom: 1px solid var(--bw-line);
+}
+
+.bw-ui.bw-ui--wp .form-table > tbody > tr:last-child {
+	border-bottom: 0;
+}
+
+.bw-ui.bw-ui--wp .form-table th {
+	width: 240px;
+	padding: var(--bw-space-4) var(--bw-space-5) var(--bw-space-4) 0;
+	color: var(--bw-ink);
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.45;
+	vertical-align: top;
+}
+
+.bw-ui.bw-ui--wp .form-table td {
+	padding: var(--bw-space-3) 0;
+	color: var(--bw-ink);
+	font-size: 14px;
+	line-height: 1.5;
+	vertical-align: middle;
+}
+
+.bw-ui.bw-ui--wp .form-table td p {
+	margin: var(--bw-space-1) 0 0;
+	font-size: 13.5px;
+}
+
+.bw-ui.bw-ui--wp .form-table td p.description {
+	margin-top: 6px;
+}
+
+@media (max-width: 782px) {
+	.bw-ui.bw-ui--wp .form-table th {
+		display: block;
+		width: auto;
+		padding: var(--bw-space-3) 0 0;
+	}
+
+	.bw-ui.bw-ui--wp .form-table td {
+		display: block;
+		padding: var(--bw-space-2) 0 var(--bw-space-3);
+	}
+}
+
+.bw-ui.bw-ui--wp .bw-card > h2:first-child,
+.bw-ui.bw-ui--wp .bw-card > h3:first-child {
+	margin-top: 0;
+}
+
+/* Secondary tabs inside a screen (WordPress nav-tab markup). */
+.bw-ui.bw-ui--wp .nav-tab-wrapper,
+.bw-ui.bw-ui--wp h2.nav-tab-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bw-space-1);
+	margin: 0;
+	padding: 0;
+	border-bottom: 1px solid var(--bw-line);
+	font-size: inherit;
+	line-height: 1;
+}
+
+.bw-ui.bw-ui--wp .nav-tab {
+	float: none;
+	margin: 0 0 -1px;
+	padding: 10px 14px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: var(--bw-muted);
+	font: 600 13.5px/1.2 var(--bw-font);
+	text-decoration: none;
+}
+
+.bw-ui.bw-ui--wp .nav-tab:hover,
+.bw-ui.bw-ui--wp .nav-tab:focus {
+	background: transparent;
+	color: var(--bw-ink);
+	box-shadow: none;
+}
+
+.bw-ui.bw-ui--wp .nav-tab:focus-visible {
+	box-shadow: var(--bw-focus);
+}
+
+.bw-ui.bw-ui--wp .nav-tab-active,
+.bw-ui.bw-ui--wp .nav-tab-active:hover,
+.bw-ui.bw-ui--wp .nav-tab-active:focus {
+	border-bottom-color: var(--bw-cyan);
+	background: transparent;
+	color: var(--bw-ink);
+}
+
+/* Status filters above list tables. */
+.bw-ui.bw-ui--wp .subsubsub {
+	float: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 4px;
+	margin: 0;
+	color: var(--bw-faint);
+	font-size: 13px;
+}
+
+.bw-ui.bw-ui--wp .subsubsub a {
+	color: var(--bw-muted);
+	font-weight: 600;
+}
+
+.bw-ui.bw-ui--wp .subsubsub a.current {
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .subsubsub .count {
+	color: var(--bw-faint);
+	font-weight: 400;
+}
+
+/* List tables and plain admin tables. */
+.bw-ui.bw-ui--wp .widefat,
+.bw-ui.bw-ui--wp .wp-list-table {
+	width: 100%;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius-sm);
+	border-spacing: 0;
+	background: var(--bw-surface-solid);
+	color: var(--bw-ink);
+	box-shadow: none;
+}
+
+.bw-ui.bw-ui--wp .widefat thead th,
+.bw-ui.bw-ui--wp .widefat thead td,
+.bw-ui.bw-ui--wp .widefat tfoot th,
+.bw-ui.bw-ui--wp .widefat tfoot td {
+	padding: 11px 12px;
+	border-color: var(--bw-line);
+	background: var(--bw-surface-2);
+	color: var(--bw-muted);
+	font: 600 11.5px/1.3 var(--bw-mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.bw-ui.bw-ui--wp .widefat thead th,
+.bw-ui.bw-ui--wp .widefat thead td {
+	border-bottom: 1px solid var(--bw-line);
+}
+
+.bw-ui.bw-ui--wp .widefat tfoot th,
+.bw-ui.bw-ui--wp .widefat tfoot td {
+	border-top: 1px solid var(--bw-line);
+}
+
+.bw-ui.bw-ui--wp .widefat td,
+.bw-ui.bw-ui--wp .widefat tbody th {
+	border-color: var(--bw-line);
+	color: var(--bw-ink);
+	font-size: 13.5px;
+	line-height: 1.5;
+}
+
+.bw-ui.bw-ui--wp .widefat tbody tr {
+	background: transparent;
+}
+
+.bw-ui.bw-ui--wp .widefat tbody tr + tr > td,
+.bw-ui.bw-ui--wp .widefat tbody tr + tr > th {
+	border-top: 1px solid var(--bw-line);
+}
+
+.bw-ui.bw-ui--wp .striped > tbody > :nth-child(odd),
+.bw-ui.bw-ui--wp ul.striped > :nth-child(odd),
+.bw-ui.bw-ui--wp .alternate {
+	background-color: var(--bw-surface-2);
+}
+
+.bw-ui.bw-ui--wp .widefat tbody tr:hover > td,
+.bw-ui.bw-ui--wp .widefat tbody tr:hover > th {
+	background-color: var(--bw-info-bg);
+}
+
+.bw-ui.bw-ui--wp .widefat th a,
+.bw-ui.bw-ui--wp .wp-list-table th.sortable a,
+.bw-ui.bw-ui--wp .wp-list-table th.sorted a {
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp .wp-list-table th.sorted a,
+.bw-ui.bw-ui--wp .wp-list-table th.sortable a:hover {
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .sorting-indicator::before {
+	color: var(--bw-faint);
+}
+
+.bw-ui.bw-ui--wp .widefat .row-title,
+.bw-ui.bw-ui--wp .widefat a.row-title {
+	color: var(--bw-ink);
+	font-weight: 700;
+}
+
+.bw-ui.bw-ui--wp .row-actions {
+	color: var(--bw-faint);
+}
+
+.bw-ui.bw-ui--wp .row-actions .trash a,
+.bw-ui.bw-ui--wp .row-actions .delete a,
+.bw-ui.bw-ui--wp .row-actions a.submitdelete {
+	color: var(--bw-danger);
+}
+
+.bw-ui.bw-ui--wp .widefat .check-column {
+	padding: 11px 0 0 12px;
+	vertical-align: top;
+}
+
+.bw-ui.bw-ui--wp .widefat thead .check-column,
+.bw-ui.bw-ui--wp .widefat tfoot .check-column {
+	padding: 9px 0 0 12px;
+}
+
+.bw-ui.bw-ui--wp .wp-list-table .no-items td {
+	padding: 28px 16px;
+	color: var(--bw-muted);
+	text-align: center;
+}
+
+.bw-ui.bw-ui--wp .wp-list-table .toggle-row {
+	color: var(--bw-muted);
+}
+
+@media (max-width: 782px) {
+	.bw-ui.bw-ui--wp .wp-list-table tr:not(.inline-edit-row):not(.no-items) td:not(.check-column)::before {
+		color: var(--bw-muted);
+	}
+}
+
+/* Cell padding only on wide screens; narrow list tables keep the core layout. */
+@media (min-width: 783px) {
+	.bw-ui.bw-ui--wp .widefat td,
+	.bw-ui.bw-ui--wp .widefat tbody th {
+		padding: 11px 12px;
+	}
+}
+
+/* Navigation and search around list tables. */
+.bw-ui.bw-ui--wp .tablenav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bw-space-2) var(--bw-space-3);
+	height: auto;
+	margin: 0;
+	padding: 0;
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp .tablenav.top {
+	margin-bottom: var(--bw-space-3);
+}
+
+.bw-ui.bw-ui--wp .tablenav.bottom {
+	margin-top: var(--bw-space-3);
+}
+
+@media (min-width: 783px) {
+	.bw-ui.bw-ui--wp .tablenav .actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--bw-space-2);
+		padding: 0;
+		overflow: visible;
+	}
+}
+
+.bw-ui.bw-ui--wp .tablenav .actions select {
+	float: none;
+	margin: 0;
+}
+
+.bw-ui.bw-ui--wp .tablenav br.clear {
+	display: none;
+}
+
+.bw-ui.bw-ui--wp .tablenav .tablenav-pages {
+	display: flex;
+	align-items: center;
+	gap: var(--bw-space-2);
+	float: none;
+	margin: 0 0 0 auto;
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp .tablenav .displaying-num {
+	color: var(--bw-faint);
+	font-size: 12.5px;
+}
+
+.bw-ui.bw-ui--wp .tablenav .tablenav-pages a,
+.bw-ui.bw-ui--wp .tablenav .tablenav-pages-navspan {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 30px;
+	min-height: 30px;
+	padding: 0 6px;
+	border: 1px solid var(--bw-line-strong);
+	border-radius: 999px;
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	font-size: 14px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.bw-ui.bw-ui--wp .tablenav .tablenav-pages a:hover,
+.bw-ui.bw-ui--wp .tablenav .tablenav-pages a:focus {
+	border-color: var(--bw-cyan);
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .tablenav .tablenav-pages-navspan {
+	opacity: 0.45;
+}
+
+.bw-ui.bw-ui--wp .tablenav .current-page {
+	width: 48px;
+	min-height: 30px;
+	padding: 0 6px;
+	text-align: center;
+}
+
+.bw-ui.bw-ui--wp .tablenav .paging-input,
+.bw-ui.bw-ui--wp .tablenav .tablenav-paging-text {
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp p.search-box,
+.bw-ui.bw-ui--wp .search-box {
+	display: flex;
+	align-items: center;
+	gap: var(--bw-space-2);
+	position: static;
+	float: none;
+	height: auto;
+	margin: 0;
+}
+
+.bw-ui.bw-ui--wp .search-box input[type="search"] {
+	min-width: 220px;
+}
+
+/* Post boxes drawn as kit cards. */
+.bw-ui.bw-ui--wp .postbox {
+	min-width: 0;
+	margin: 0;
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius);
+	background: var(--bw-surface);
+	color: var(--bw-ink);
+	box-shadow: var(--bw-shadow);
+	overflow: hidden;
+}
+
+.bw-ui.bw-ui--wp .postbox .postbox-header,
+.bw-ui.bw-ui--wp .postbox > h2.hndle,
+.bw-ui.bw-ui--wp .postbox > .hndle {
+	margin: 0;
+	padding: var(--bw-space-4) var(--bw-space-5);
+	border-bottom: 1px solid var(--bw-line);
+	background: transparent;
+}
+
+.bw-ui.bw-ui--wp .postbox .postbox-header .hndle,
+.bw-ui.bw-ui--wp .postbox .postbox-header h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--bw-ink);
+	font-size: 15px;
+	font-weight: 700;
+	cursor: default;
+}
+
+.bw-ui.bw-ui--wp .postbox .inside {
+	margin: 0;
+	padding: var(--bw-space-4) var(--bw-space-5) var(--bw-space-5);
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .postbox .handle-actions .handlediv,
+.bw-ui.bw-ui--wp .postbox .handle-order-higher,
+.bw-ui.bw-ui--wp .postbox .handle-order-lower {
+	color: var(--bw-muted);
+}
+
+/* WordPress admin notices placed in the screen body. */
+.bw-ui.bw-ui--wp div.notice,
+.bw-ui.bw-ui--wp div.updated,
+.bw-ui.bw-ui--wp div.error,
+.bw-ui.bw-ui--wp div.update-nag {
+	position: relative;
+	margin: 0 0 var(--bw-space-4);
+	padding: 12px 16px;
+	border: 1px solid var(--bw-line);
+	border-left-width: 4px;
+	border-left-color: var(--bw-cyan);
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-solid);
+	color: var(--bw-ink);
+	box-shadow: none;
+}
+
+.bw-ui.bw-ui--wp .bw-body > div.notice,
+.bw-ui.bw-ui--wp .bw-body > div.updated,
+.bw-ui.bw-ui--wp .bw-body > div.error {
+	margin: 0;
+}
+
+.bw-ui.bw-ui--wp div.notice p,
+.bw-ui.bw-ui--wp div.updated p,
+.bw-ui.bw-ui--wp div.error p {
+	margin: 0;
+	padding: 0;
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp div.notice p + p,
+.bw-ui.bw-ui--wp div.updated p + p,
+.bw-ui.bw-ui--wp div.error p + p {
+	margin-top: 6px;
+}
+
+.bw-ui.bw-ui--wp div.notice-success,
+.bw-ui.bw-ui--wp div.updated {
+	border-left-color: var(--bw-mint);
+}
+
+.bw-ui.bw-ui--wp div.notice-error,
+.bw-ui.bw-ui--wp div.error {
+	border-left-color: #e05d4f;
+}
+
+.bw-ui.bw-ui--wp div.notice-warning {
+	border-left-color: #f2b45a;
+}
+
+.bw-ui.bw-ui--wp div.notice-info {
+	border-left-color: var(--bw-cyan);
+}
+
+.bw-ui.bw-ui--wp div.notice.is-dismissible {
+	padding-right: 44px;
+}
+
+.bw-ui.bw-ui--wp .notice-dismiss {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.bw-ui.bw-ui--wp .notice-dismiss::before {
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp .notice-dismiss:hover::before,
+.bw-ui.bw-ui--wp .notice-dismiss:focus::before {
+	color: var(--bw-ink);
+}
+
+/* The classic editor keeps its own white document surface. */
+.bw-ui.bw-ui--wp .wp-editor-container {
+	border: 1px solid var(--bw-line-strong);
+	border-radius: var(--bw-radius-sm);
+	overflow: hidden;
+}
+
+.bw-ui.bw-ui--wp .wp-editor-tabs .wp-switch-editor {
+	border-color: var(--bw-line-strong);
+	background: var(--bw-surface-2);
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp .html-active .switch-html,
+.bw-ui.bw-ui--wp .tmce-active .switch-tmce {
+	background: var(--bw-surface-solid);
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .wp-editor-area {
+	border: 0;
+	border-radius: 0;
+	background: var(--bw-surface-solid);
+	color: var(--bw-ink);
+}
+
+/* Block editor components used inside PHP screens. */
+.bw-ui.bw-ui--wp .components-base-control__label,
+.bw-ui.bw-ui--wp .components-input-control__label,
+.bw-ui.bw-ui--wp .components-toggle-control__label,
+.bw-ui.bw-ui--wp .components-checkbox-control__label {
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp .components-base-control__help {
+	color: var(--bw-faint);
+	font-style: normal;
+}
+
+.bw-ui.bw-ui--wp .components-text-control__input,
+.bw-ui.bw-ui--wp .components-textarea-control__input {
+	min-height: var(--bw-control-h-sm);
+	border: 1px solid var(--bw-line-strong);
+	border-radius: var(--bw-radius-sm);
+	background-color: var(--bw-surface-solid);
+	color: var(--bw-ink);
+	box-shadow: none;
+}
+
+.bw-ui.bw-ui--wp .components-input-control__container {
+	border-radius: var(--bw-radius-sm);
+	background-color: var(--bw-surface-solid);
+}
+
+.bw-ui.bw-ui--wp .components-input-control__backdrop {
+	border-color: var(--bw-line-strong);
+	border-radius: var(--bw-radius-sm);
+}
+
+.bw-ui.bw-ui--wp .components-select-control__input,
+.bw-ui.bw-ui--wp .components-input-control__input {
+	min-height: var(--bw-control-h-sm);
+	border: 0;
+	background-color: transparent;
+	color: var(--bw-ink);
+	box-shadow: none;
+}
+
+.bw-ui.bw-ui--wp .components-input-control__suffix {
+	color: var(--bw-muted);
+}
+
+.bw-ui.bw-ui--wp .components-text-control__input:focus,
+.bw-ui.bw-ui--wp .components-textarea-control__input:focus {
+	border-color: var(--bw-cyan);
+	box-shadow: var(--bw-focus);
+}
+
+.bw-ui.bw-ui--wp .components-button {
+	border-radius: 999px;
+	font-family: var(--bw-font);
+	font-weight: 600;
+}
+
+.bw-ui.bw-ui--wp .components-button.is-primary {
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+	color: var(--bw-accent-ink);
+}
+
+.bw-ui.bw-ui--wp .components-button.is-primary:hover:not(:disabled) {
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+	color: var(--bw-accent-ink);
+	filter: brightness(1.06);
+}
+
+.bw-ui.bw-ui--wp .components-button.is-primary:disabled,
+.bw-ui.bw-ui--wp .components-button.is-primary[aria-disabled="true"] {
+	background: var(--bw-surface-2);
+	color: var(--bw-faint);
+}
+
+.bw-ui.bw-ui--wp .components-button.is-secondary {
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	box-shadow: inset 0 0 0 1px var(--bw-line-strong);
+}
+
+.bw-ui.bw-ui--wp .components-button.is-secondary:hover:not(:disabled) {
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+	box-shadow: inset 0 0 0 1px var(--bw-cyan);
+}
+
+.bw-ui.bw-ui--wp .components-button.is-tertiary,
+.bw-ui.bw-ui--wp .components-button.is-link {
+	color: var(--bw-cyan);
+}
+
+.bw-ui.bw-ui--wp .components-button.is-tertiary:hover:not(:disabled) {
+	background: var(--bw-info-bg);
+	color: var(--bw-cyan);
+}
+
+.bw-ui.bw-ui--wp .components-button.is-destructive,
+.bw-ui.bw-ui--wp .components-button.is-destructive.is-tertiary,
+.bw-ui.bw-ui--wp .components-button.is-destructive.is-link {
+	color: var(--bw-danger);
+	box-shadow: none;
+}
+
+.bw-ui.bw-ui--wp .components-button.is-destructive:hover:not(:disabled) {
+	background: var(--bw-danger-bg);
+	color: var(--bw-danger);
+}
+
+.bw-ui.bw-ui--wp .components-button:where(:not(.is-primary, .is-secondary, .is-tertiary, .is-link, .is-destructive)) {
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .components-button:focus:not(:disabled) {
+	box-shadow: var(--bw-focus);
+	outline: none;
+}
+
+.bw-ui.bw-ui--wp .components-form-toggle .components-form-toggle__track {
+	border-color: var(--bw-line-strong);
+	background: var(--bw-line-strong);
+}
+
+.bw-ui.bw-ui--wp .components-form-toggle .components-form-toggle__thumb {
+	border: 0;
+	background: #fff;
+}
+
+.bw-ui.bw-ui--wp .components-form-toggle.is-checked .components-form-toggle__track {
+	border-color: transparent;
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+}
+
+.bw-ui.bw-ui--wp .components-checkbox-control__input[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+	border: 1px solid var(--bw-line-strong);
+	background: var(--bw-surface-solid);
+}
+
+.bw-ui.bw-ui--wp .components-checkbox-control__input[type="checkbox"]:checked {
+	border-color: var(--bw-cyan);
+	background: var(--bw-cyan);
+}
+
+.bw-ui.bw-ui--wp .components-checkbox-control__checked {
+	fill: var(--bw-accent-ink);
+}
+
+.bw-ui.bw-ui--wp .components-tab-panel__tabs {
+	gap: var(--bw-space-1);
+	border-bottom: 1px solid var(--bw-line);
+}
+
+.bw-ui.bw-ui--wp .components-tab-panel__tabs-item {
+	color: var(--bw-muted);
+	font-weight: 600;
+}
+
+.bw-ui.bw-ui--wp .components-tab-panel__tabs-item:hover,
+.bw-ui.bw-ui--wp .components-tab-panel__tabs-item.is-active {
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .components-tab-panel__tabs-item.is-active::after {
+	background: var(--bw-cyan);
+}
+
+.bw-ui.bw-ui--wp .components-card {
+	border-radius: var(--bw-radius);
+	background: var(--bw-surface);
+	color: var(--bw-ink);
+	box-shadow: 0 0 0 1px var(--bw-line);
+}
+
+.bw-ui.bw-ui--wp .components-card__header,
+.bw-ui.bw-ui--wp .components-card__body,
+.bw-ui.bw-ui--wp .components-card__footer {
+	border-color: var(--bw-line);
+	background: transparent;
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .components-notice {
+	border-left-width: 4px;
+	border-radius: var(--bw-radius-sm);
+	background: var(--bw-surface-solid);
+	color: var(--bw-ink);
+}
+
+.bw-ui.bw-ui--wp .components-notice.is-success {
+	border-left-color: var(--bw-mint);
+	background: var(--bw-ok-bg);
+}
+
+.bw-ui.bw-ui--wp .components-notice.is-error {
+	border-left-color: #e05d4f;
+	background: var(--bw-danger-bg);
+}
+
+.bw-ui.bw-ui--wp .components-notice.is-warning {
+	border-left-color: #f2b45a;
+	background: var(--bw-warn-bg);
+}
+
+.bw-ui.bw-ui--wp .components-notice.is-info {
+	border-left-color: var(--bw-cyan);
+	background: var(--bw-info-bg);
+}
+
+.bw-ui.bw-ui--wp .components-notice__dismiss {
+	color: var(--bw-muted);
+}
+
+/* Dashicons inherit the text colour of their context. */
+.bw-ui.bw-ui--wp .dashicons,
+.bw-ui.bw-ui--wp .dashicons-before::before {
+	color: inherit;
+}
+
+/* Forced colours drop box shadows, so focus falls back to a system outline. */
+@media (forced-colors: active) {
+	/* Several component rules remove the outline; this fallback must outrank all of them. */
+	.bw-ui :focus-visible,
+	.bw-ui.bw-ui--wp :focus {
+		outline: 2px solid CanvasText !important;
+		outline-offset: 2px;
+	}
+}
+
+/*
+ * The Screen Options and Help links of wp-admin float above the kit root and
+ * would narrow its header; they are lifted into the top right corner instead,
+ * above the header actions.
+ */
+#wpbody-content:has(> .bw-ui) {
+	position: relative;
+}
+
+#wpbody-content:has(> .bw-ui) > #screen-meta-links {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 3;
+	margin: 0;
+}
+
+#wpbody-content:has(> .bw-ui) > #screen-meta {
+	position: relative;
+	z-index: 3;
+}
+
+/* Card titles keep their spacing over the generic heading rules of PHP screens. */
+.bw-ui.bw-ui--wp .bw-body .bw-card__title,
+.bw-ui.bw-ui--wp .bw-body h2.bw-card__title {
+	margin: 0 0 var(--bw-space-4);
+	font-size: 16.5px;
+	line-height: 1.35;
+}
+
+.bw-ui.bw-ui--wp .bw-card__lead {
+	margin: 0 0 var(--bw-space-4);
+}
+
+.bw-ui.bw-ui--wp .bw-card ol,
+.bw-ui.bw-ui--wp .bw-card ul:not(.subsubsub) {
+	margin: 0;
+	padding-left: 1.4em;
+}
+
+.bw-ui.bw-ui--wp .bw-card li {
+	margin: 0 0 6px;
+}
+
+/* Post box layout wrappers of wp-admin (#poststuff) inside a kit screen. */
+.bw-ui.bw-ui--wp #poststuff {
+	min-width: 0;
+	padding: 0;
+}
+
+.bw-ui.bw-ui--wp #poststuff #post-body,
+.bw-ui.bw-ui--wp #poststuff #post-body-content {
+	margin: 0;
+	padding: 0;
+	float: none;
+	width: auto;
+}
+
+.bw-ui.bw-ui--wp #poststuff .postbox {
+	margin: 0;
+}
+
+.bw-ui.bw-ui--wp #poststuff .postbox-header h2,
+.bw-ui.bw-ui--wp #poststuff .postbox .hndle {
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+/* Theme toggle: icon and the current theme name, as in every Beziworld screen. */
+.bw-ui .bw-theme-toggle .bw-btn__label {
+	white-space: nowrap;
+}
+
+/* Cards placed in a grid or flex layout use its gap, not the stacking margin. */
+.bw-ui .bw-grid > .bw-card + .bw-card,
+.bw-ui [class*="-grid"] > .bw-card + .bw-card {
+	margin-top: 0;
+}
+
+/*
+ * Split layout: a vertical section menu beside the section content, for
+ * screens with many settings sections. The menu stays in view while the
+ * content scrolls; on narrow screens it becomes a scrolling row above it.
+ */
+.bw-split {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	gap: var(--bw-space-4);
+	align-items: start;
+}
+
+.bw-split__nav {
+	position: sticky;
+	top: 46px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: var(--bw-space-2);
+	border: 1px solid var(--bw-line);
+	border-radius: var(--bw-radius);
+	background: var(--bw-surface);
+	box-shadow: var(--bw-shadow);
+}
+
+.bw-split__content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bw-space-4);
+	min-width: 0;
+}
+
+.bw-ui .bw-split__nav > a,
+.bw-ui .bw-split__nav > button,
+.bw-ui.bw-ui--wp .bw-split__nav > .nav-tab {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-height: 40px;
+	margin: 0;
+	padding: 9px 14px;
+	border: 0;
+	border-radius: var(--bw-radius-sm);
+	background: transparent;
+	box-shadow: none;
+	color: var(--bw-muted);
+	font: 600 13.5px/1.3 var(--bw-font);
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+}
+
+.bw-ui .bw-split__nav > a:hover,
+.bw-ui .bw-split__nav > button:hover,
+.bw-ui.bw-ui--wp .bw-split__nav > .nav-tab:hover {
+	background: var(--bw-surface-2);
+	color: var(--bw-ink);
+}
+
+.bw-ui .bw-split__nav > a:focus-visible,
+.bw-ui .bw-split__nav > button:focus-visible,
+.bw-ui.bw-ui--wp .bw-split__nav > .nav-tab:focus-visible {
+	outline: none;
+	box-shadow: var(--bw-focus);
+}
+
+.bw-ui .bw-split__nav > [aria-current="page"],
+.bw-ui .bw-split__nav > [aria-selected="true"],
+.bw-ui .bw-split__nav > .is-active,
+.bw-ui.bw-ui--wp .bw-split__nav > .nav-tab-active,
+.bw-ui.bw-ui--wp .bw-split__nav > .nav-tab-active:hover {
+	background: linear-gradient(100deg, var(--bw-cyan), var(--bw-mint));
+	color: var(--bw-accent-ink);
+}
+
+@media (max-width: 960px) {
+	.bw-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bw-split__nav {
+		position: static;
+		flex-direction: row;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.bw-ui .bw-split__nav > a,
+	.bw-ui .bw-split__nav > button,
+	.bw-ui.bw-ui--wp .bw-split__nav > .nav-tab {
+		flex: none;
+		width: auto;
+		white-space: nowrap;
+	}
+}
+
+/* A lead placed directly on a PHP screen spans the full content width. */
+.bw-ui.bw-ui--wp .bw-body > .bw-card__lead {
+	max-width: none;
+}
+
+/* Page counters between the pagination buttons keep a small gap. */
+.bw-ui.bw-ui--wp .tablenav .paging-input,
+.bw-ui.bw-ui--wp .tablenav .tablenav-paging-text {
+	margin: 0 var(--bw-space-1);
+	white-space: nowrap;
+}
+
+/**
+ * Vertical rhythm inside cards.
+ *
+ * The kit resets paragraph margins, so blocks placed directly in a card, or
+ * directly in a form that fills a card, would otherwise touch: a button row
+ * and the list below it, filters and a table, a status line and its button.
+ * Every visible block after the first one is separated by one spacing step.
+ * Titles, leads and eyebrows keep their own tighter spacing; hidden inputs,
+ * scripts and empty live regions neither receive nor cause a gap. Adjoining
+ * vertical margins collapse, so a block that already carries a larger margin
+ * keeps it. A form counts as a card body only when it holds block content
+ * (paragraphs, tables, headings, lists), so inline filter rows built as forms
+ * keep their alignment. The selectors sit inside :where(), which keeps the
+ * rule as weak as two classes, so any component can still define its own
+ * spacing.
+ */
+.bw-ui .bw-card > :where(:not(input[type="hidden"], script, style, template, .bw-eyebrow, div:empty, span:empty, p:empty) ~ :not(.bw-card__title, .bw-card__lead, .bw-eyebrow, input[type="hidden"], script, style, template, div:empty, span:empty, p:empty)),
+.bw-ui .bw-card > form:where(:has(> :is(p, table, h2, h3, ul, ol, fieldset))) > :where(:not(input[type="hidden"], script, style, template, div:empty, span:empty, p:empty) ~ :not(input[type="hidden"], script, style, template, div:empty, span:empty, p:empty)) {
+	margin-top: var(--bw-space-4);
+}
+
+/*
+ * Settings tables and core buttons reset their own margins at a higher
+ * specificity; placed after an intro or a button row they keep the same step.
+ */
+.bw-ui.bw-ui--wp .bw-card > :where(:not(input[type="hidden"], script, style, template, .bw-eyebrow, div:empty, span:empty, p:empty) ~ :is(.form-table, .button)),
+.bw-ui.bw-ui--wp .bw-card > form:where(:has(> :is(p, table, h2, h3, ul, ol, fieldset))) > :where(:not(input[type="hidden"], script, style, template, div:empty, span:empty, p:empty) ~ :is(.form-table, .button)) {
+	margin-top: var(--bw-space-4);
+}
+
+/* A section heading inside a card opens a new group with a wider gap. */
+.bw-ui.bw-ui--wp .bw-body .bw-card > :where(:not(input[type="hidden"], script, style, template, .bw-eyebrow, div:empty, span:empty, p:empty) ~ :is(h2, h3):not(.bw-card__title)),
+.bw-ui.bw-ui--wp .bw-body .bw-card > form:where(:has(> :is(p, table, h2, h3, ul, ol, fieldset))) > :where(:not(input[type="hidden"], script, style, template, div:empty, span:empty, p:empty) ~ :is(h2, h3)) {
+	margin-top: var(--bw-space-5);
+}

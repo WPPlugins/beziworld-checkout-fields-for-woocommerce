@@ -1,0 +1,114 @@
+/*
+ * Beziworld Checkout Fields: front-end styles. They inherit the theme
+ * colours and only arrange the controls WooCommerce does not provide.
+ */
+
+.bwcf-heading {
+	margin: 1em 0 0.25em;
+}
+
+.bwcf-paragraph {
+	margin: 0.5em 0;
+}
+
+.bwcf-choices,
+.bwcf-block-choices {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+}
+
+.bwcf-choice,
+.bwcf-block-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	font-weight: normal;
+}
+
+.woocommerce form .form-row .bwcf-choice input[type="checkbox"] {
+	margin: 0;
+}
+
+.bwcf-color-wrap {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.bwcf-color-picker,
+.bwcf-block-swatch {
+	width: 2.75em;
+	min-width: 2.75em;
+	height: 2.5em;
+	padding: 2px;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	background: transparent;
+	cursor: pointer;
+}
+
+.bwcf-block-swatch {
+	margin-top: 8px;
+}
+
+.bwcf-file-status,
+.bwcf-file-hint,
+.bwcf-block-desc {
+	display: block;
+	margin-top: 0.3em;
+	font-size: 0.875em;
+	opacity: 0.85;
+}
+
+.bwcf-file-status.is-done::before {
+	content: "\2713\00a0";
+}
+
+.bwcf-error {
+	display: block;
+	margin-top: 0.3em;
+	font-size: 0.875em;
+	color: #b32d2e;
+}
+
+.bwcf-block-file {
+	margin-top: 8px;
+}
+
+/* The registered text input stays in the DOM for validation and storage only. */
+.bwcf-block-proxy input {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.bwcf-block-proxy label {
+	position: static !important;
+	transform: none !important;
+	margin-bottom: 4px;
+}
+
+.bwcf-order-details {
+	margin-bottom: 2em;
+}
+
+.bwcf-account-fields {
+	margin: 1.5em 0;
+}
+
+/* Controls added to the checkout block follow its compact type scale. */
+.bwcf-block-choices,
+.bwcf-block-file,
+.bwcf-block-desc,
+.bwcf-block-file .bwcf-file-hint {
+	font-size: 0.875rem;
+}
+
+.bwcf-block-choices {
+	margin: 8px 0 16px;
+}
